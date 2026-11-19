@@ -1,0 +1,28 @@
+# Secretos y configuración local
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+# Java / Maven / Gradle
+**/target/
+**/build/
+.gradle/
+*.class
+*.jar
+*.war
+!gradle/wrapper/gradle-wrapper.jar
+!.mvn/wrapper/maven-wrapper.jar
+# JavaScript
+node_modules/
+dist/
+coverage/
+# Entorno de desarrollo
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+*.log
