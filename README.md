@@ -1,65 +1,48 @@
 # Gym · Ingeniería de Software II
 
-Aplicación para que un coach gestione sus alumnos, asigne rutinas y planes de alimentación, y comparta imágenes o enlaces a videos de ejercicios. Cada alumno consulta únicamente su contenido asignado.
+Aplicación para que un coach gestione sus alumnos, asigne rutinas y planes de alimentación, y comparta imágenes o videos de ejercicios. Cada alumno consulta sus indicaciones asignadas.
 
-## Estado inicial
+## Estado
 
-Repositorio preparado para comenzar el Prototipo 1. **Todavía no contiene un backend ejecutable, autenticación implementada ni pruebas que hayan pasado.** La guía exige requisitos, wireframes web/móvil, diseño y una API segura funcionando.
+El módulo de alimentación y contenido incluye dominio y servicios de aplicación en Java 17, validaciones, permisos por pertenencia, control optimista de versiones y 32 pruebas. Los adaptadores HTTP, la autenticación JWT, la persistencia y el cliente funcional están pendientes de integración.
 
-## Equipo y responsabilidades
+## Ejecución de pruebas
 
-| Responsable | Trabajo principal |
-| --- | --- |
-| Integrante 1 (nombre pendiente) | Acceso, JWT, rutinas, arquitectura, configuración y pruebas de su módulo. |
-| Integrante 2 (nombre pendiente) | Alimentación, contenido de ejercicios, DDD, integración de OpenAPI, Postman y documento. |
-| Ambos | Definir MVP, estimar historias, acordar contratos, revisar pull requests y preparar sustentación. |
+Requiere un JDK 17 o superior:
 
-Consultar [División del trabajo](Division_trabajo_Gym_Prototipo1.pdf) y [guía de contribución](CONTRIBUTING.md).
-
-## Alcance propuesto
-
-- Roles: coach y alumno.
-- CRUD de rutinas y planes de alimentación.
-- Registro de alumnos y login con JWT de vida corta; hash de contraseñas.
-- Control de acceso por rol y por pertenencia: un coach administra sus alumnos; un alumno solo consulta sus planes.
-- Imágenes/videos mediante enlaces para el primer alcance.
-- Un endpoint exclusivo por rol, errores 400/401/403 y pruebas automáticas Postman.
-
-## Organización
-
-- `backend/`: implementación de la API, pendiente de iniciar.
-- `frontend/`: cliente y referencias de wireframes web/móvil.
-- `docs/`: requisitos, arquitectura, DDD y documento de entrega.
-- `api/`: especificación OpenAPI y colección Postman.
-
-## Primeros pasos
-
-```bash
+```sh
 git clone https://github.com/RonaldChavez5/gym-ingenieria-software-2.git
 cd gym-ingenieria-software-2
-git switch -c feature/descripcion-de-la-tarea
+git switch feature/alimentacion-contenido
+sh backend/probar.sh
 ```
 
-1. Completar nombres y acordar qué integrante asume cada parte.
-2. Confirmar tecnologías. La guía recomienda Java 17+, Spring Boot, Spring Security y PostgreSQL o H2; la decisión está pendiente.
-3. Definir al menos 10 historias INVEST con 2 criterios Given–When–Then cada una, incluyendo error/permisos.
-4. Crear story map, marcar MVP, estimar con Fibonacci y organizar GitHub Projects.
-5. Acordar entidades, rutas y formato de errores antes de desarrollar los módulos.
-6. Abrir pull requests y solicitar revisión al compañero.
+[Instrucciones de backend y PowerShell](backend/README.md).
 
-## Ejecución y configuración
+## Documentación
 
-No hay comandos de ejecución disponibles todavía. Quien inicialice el backend debe añadir las versiones exactas, dependencias, comandos de compilación, ejecución y pruebas, y las variables realmente utilizadas.
+| Entregable | Archivo |
+|---|---|
+| División del trabajo | [Responsabilidades](Division_trabajo_Gym_Prototipo1.pdf) |
+| Historias HU06–HU10 | [Requisitos y aceptación](docs/requisitos-alimentacion.md) |
+| MVP y versiones | [Story map](docs/story-map.md) |
+| Glosario, contextos, agregados, clases y Builder | [Dominio](docs/dominio.md) |
+| Rendimiento e integración | [Calidad](docs/calidad-alimentacion.md) |
+| Navegación y estados | [Experiencia de usuario](docs/experiencia-usuario.md) |
+| Diseño web y móvil | [Wireframes](frontend/README.md) |
+| Contrato de ocho operaciones | [OpenAPI](api/openapi-alimentacion.yaml) |
+| Requisitos de entrega global | [Lista de verificación](docs/README.md) |
 
-Variables previstas (nombres por confirmar): `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `JWT_SECRET` y `CORS_ALLOWED_ORIGINS`. Usar valores locales propios; jamás subir secretos ni archivos `.env`. No incluir un secreto JWT predeterminado en el código.
+## Equipo
 
-## Enlaces de entrega pendientes
+| Responsable | Alcance |
+|---|---|
+| Integrante 1 | Acceso, JWT, alumnos, rutinas, arquitectura y configuración común. |
+| Integrante 2 | Alimentación, contenido, DDD, wireframes de su módulo y consolidación de OpenAPI, Postman y documento. |
+| Ambos | MVP, Planning Poker, revisión de pull requests, integración y sustentación. |
 
-- Wireframes web/móvil (solo lectura): pendiente.
-- Swagger UI / OpenAPI: pendiente.
-- GitHub Projects: pendiente de crear.
-- Documento final del Prototipo 1: pendiente.
+Seguir la [guía de contribución](CONTRIBUTING.md). Trabajar en ramas y revisar los cambios antes de integrarlos. No subir secretos ni archivos `.env`.
 
-## Antes de entregar
+## Integración pendiente
 
-Consultar [lista de verificación](docs/README.md). Dar acceso al profesor según la guía y confirmar que el equipo de dos personas está autorizado. La API externa es una bonificación opcional y queda fuera del alcance inicial.
+Completar las historias y vistas de acceso y rutinas; acordar versiones de Spring Boot y base de datos; implementar los puertos de acceso y persistencia; conectar los controladores; ejecutar Postman y pruebas de calidad sobre la API. Registrar nombres, estimaciones del equipo y tablero GitHub Projects. Consolidar el documento final y el segundo patrón GoF con el trabajo del otro módulo.
