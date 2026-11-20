@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="2330" viewBox="0 0 900 2330">
+<style>text{font-family:Arial,sans-serif;fill:#181818}.title{font-size:24px;font-weight:700}.body{font-size:17px}.small{font-size:14px;fill:#555}.nav{font-size:16px;font-weight:700}</style>
+<rect width="900" height="2330" fill="#efefef"/>
+<text x="40" y="44" class="title">GYM · Wireframes móvil · 390 px</text>
+<g transform="translate(40,90)">
+<rect width="390" height="700" fill="white" stroke="#333"/>
+<rect width="390" height="58" fill="#222"/>
+<text x="20" y="37" style="font:700 20px Arial;fill:white">GYM</text>
+<text x="300" y="36" style="font:15px Arial;fill:white">Mi cuenta</text>
+<text x="20" y="100" class="title">Inicio del alumno</text>
+<rect x="20" y="130" width="348" height="44" rx="4" fill="white" stroke="#b0b0b0"/>
+<text x="30" y="156" class="body">Hola, Alex</text>
+<rect x="20" y="183" width="348" height="44" rx="4" fill="white" stroke="#b0b0b0"/>
+<text x="30" y="209" class="body">Coach: Laura</text>
+<rect x="20" y="236" width="348" height="44" rx="4" fill="#f0f0f0" stroke="#b0b0b0"/>
+<text x="30" y="262" class="body">Mi alimentación &gt;</text>
+<rect x="20" y="289" width="348" height="44" rx="4" fill="#f0f0f0" stroke="#b0b0b0"/>
+<text x="30" y="315" class="body">Mi rutina &gt;</text>
+<rect x="20" y="342" width="348" height="44" rx="4" fill="white" stroke="#b0b0b0"/>
+<text x="30" y="368" class="body">Última actualización: 19 noviembre</text>
+<text x="20" y="674" class="small">01 · Alumno</text></g>
+<g transform="translate(470,90)">
+<rect width="390" height="700" fill="white" stroke="#333"/>
+<rect width="390" height="58" fill="#222"/>
+<text x="20" y="37" style="font:700 20px Arial;fill:white">GYM</text>
+<text x="300" y="36" style="font:15px Arial;fill:white">Mi cuenta</text>
+<text x="20" y="100" class="title">Mi alimentación</text>
+<rect x="20" y="130" width="348" height="44" rx="4" fill="white" stroke="#b0b0b0"/>
+<text x="30" y="156" class="body">Plan semanal</text>
+<rect x="20" y="183" width="348" height="44" rx="4" fill="white" stroke="#b0b0b0"/>
+<text x="30" y="209" class="body">Vigencia: 1 - 7 diciembre</text>
+<rect x="20" y="236" width="348" height="44" rx="4" fill="white" stroke="#b0b0b0"/>
+<text x="30" y="262" class="body">Desayuno · 07:00</text>
+<rect x="20" y="289" width="348" height="44" rx="4" fill="white" stroke="#b0b0b0"/>
+<text x="30" y="315" class="body">Avena · 40 gramos</text>
+<rect x="20" y="342" width="348" height="44" rx="4" fill="white" stroke="#b0b0b0"/>
+<text x="30" y="368" class="body">Indicaciones del coach</text>
+<rect x="20" y="395" width="348" height="44" rx="4" fill="#f0f0f0" stroke="#b0b0b0"/>
+<text x="30" y="421" class="body">Volver al inicio</text>
+<text x="20" y="674" class="small">02 · Alumno</text></g>
+<g transform="translate(40,830)">
+<rect width="390" height="700" fill="white" stroke="#333"/>
+<rect width="390" height="58" fill="#222"/>
+<text x="20" y="37" style="font:700 20px Arial;fill:white">GYM</text>
+<text x="300" y="36" style="font:15px Arial;fill:white">Mi cuenta</text>
+<text x="20" y="100" class="title">Crear / editar alimentación</text>
+<rect x="20" y="130" width="348" height="44" rx="4" fill="white" stroke="#b0b0b0"/>
+<text x="30" y="156" class="body">Alumno: Alex</text>
+<rect x="20" y="183" width="348" height="44" rx="4" fill="white" stroke="#b0b0b0"/>
+<text x="30" y="209" class="body">Nombre del plan</text>
+<rect x="20" y="236" width="348" height="44" rx="4" fill="white" stroke="#b0b0b0"/>
+<text x="30" y="262" class="body">Fecha inicial  |  Fecha final</text>
+<rect x="20" y="289" width="348" height="44" rx="4" fill="white" stroke="#b0b0b0"/>
+<text x="30" y="315" class="body">Comida: Desayuno · 07:00</text>
+<rect x="20" y="342" width="348" height="44" rx="4" fill="white" stroke="#b0b0b0"/>
+<text x="30" y="368" class="body">Alimento  |  Cantidad  |  Unidad</text>
+<rect x="20" y="395" width="348" height="44" rx="4" fill="#f0f0f0" stroke="#b0b0b0"/>
+<text x="30" y="421" class="body">+ Agregar comida</text>
+<rect x="20" y="448" width="348" height="44" rx="4" fill="white" stroke="#b0b0b0"/>
+<text x="30" y="474" class="body">Indicaciones</text>
+<rect x="20" y="501" width="348" height="44" rx="4" fill="#f0f0f0" stroke="#b0b0b0"/>
+<text x="30" y="527" class="body">Guardar plan   /   Cancelar</text>
+<rect x="20" y="554" width="348" height="44" rx="4" fill="white" stroke="#b0b0b0"/>
+<text x="30" y="580" class="body">En edición: Eliminar plan</text>
+<text x="20" y="674" class="small">03 · Coach</text></g>
+<g transform="translate(470,830)">
+<rect width="390" height="700" fill="white" stroke="#333"/>
+<rect width="390" height="58" fill="#222"/>
+<text x="20" y="37" style="font:700 20px Arial;fill:white">GYM</text>
+<text x="300" y="36" style="font:15px Arial;fill:white">Mi cuenta</text>
+<text x="20" y="100" class="title">Detalle del ejercicio</text>
+<rect x="20" y="130" width="348" height="44" rx="4" fill="white" stroke="#b0b0b0"/>
+<text x="30" y="156" class="body">Sentadilla</text>
+<rect x="20" y="183" width="348" height="44" rx="4" fill="white" stroke="#b0b0b0"/>
+<text x="30" y="209" class="body">Instrucciones del coach</text>
+<rect x="20" y="236" width="348" height="44" rx="4" fill="white" stroke="#b0b0b0"/>
+<text x="30" y="262" class="body">Recurso: VIDEO</text>
+<rect x="20" y="289" width="348" height="44" rx="4" fill="white" stroke="#b0b0b0"/>
+<text x="30" y="315" class="body">[ Vista previa del recurso ]</text>
+<rect x="20" y="342" width="348" height="44" rx="4" fill="white" stroke="#b0b0b0"/>
+<text x="30" y="368" class="body">Descripción accesible</text>
+<rect x="20" y="395" width="348" height="44" rx="4" fill="#f0f0f0" stroke="#b0b0b0"/>
+<text x="30" y="421" class="body">Abrir video &gt;</text>
+<rect x="20" y="448" width="348" height="44" rx="4" fill="#f0f0f0" stroke="#b0b0b0"/>
+<text x="30" y="474" class="body">Volver a mi rutina</text>
+<text x="20" y="674" class="small">04 · Alumno</text></g>
+<g transform="translate(40,1570)">
+<rect width="390" height="700" fill="white" stroke="#333"/>
+<rect width="390" height="58" fill="#222"/>
+<text x="20" y="37" style="font:700 20px Arial;fill:white">GYM</text>
+<text x="300" y="36" style="font:15px Arial;fill:white">Mi cuenta</text>
+<text x="20" y="100" class="title">Editar contenido</text>
+<rect x="20" y="130" width="348" height="44" rx="4" fill="white" stroke="#b0b0b0"/>
+<text x="30" y="156" class="body">Ejercicio: Sentadilla</text>
+<rect x="20" y="183" width="348" height="44" rx="4" fill="white" stroke="#b0b0b0"/>
+<text x="30" y="209" class="body">Nombre</text>
+<rect x="20" y="236" width="348" height="44" rx="4" fill="white" stroke="#b0b0b0"/>
+<text x="30" y="262" class="body">Instrucciones</text>
+<rect x="20" y="289" width="348" height="44" rx="4" fill="white" stroke="#b0b0b0"/>
+<text x="30" y="315" class="body">Tipo: Imagen / Video</text>
+<rect x="20" y="342" width="348" height="44" rx="4" fill="white" stroke="#b0b0b0"/>
+<text x="30" y="368" class="body">URL HTTPS del recurso</text>
+<rect x="20" y="395" width="348" height="44" rx="4" fill="white" stroke="#b0b0b0"/>
+<text x="30" y="421" class="body">Descripción del recurso</text>
+<rect x="20" y="448" width="348" height="44" rx="4" fill="#f0f0f0" stroke="#b0b0b0"/>
+<text x="30" y="474" class="body">Guardar cambios   /   Cancelar</text>
+<text x="20" y="674" class="small">05 · Coach</text></g>
+</svg>
