@@ -1,17 +1,18 @@
-# API y pruebas
+# Contrato API
 
-Contratos y pruebas pendientes de construir.
+[OpenAPI 3.0.3 de alimentación y contenido](openapi-alimentacion.yaml).
 
-## Entregables
+| Método | Ruta relativa a /api | Rol |
+|---|---|---|
+| POST | /alumnos/{alumnoId}/planes | COACH |
+| GET | /alumnos/{alumnoId}/planes | COACH |
+| GET | /alumno/planes | ALUMNO |
+| GET | /planes/{planId} | COACH o ALUMNO autorizado |
+| PUT | /planes/{planId} | COACH |
+| DELETE | /planes/{planId} | COACH |
+| GET | /ejercicios/{ejercicioId}/contenido | COACH o ALUMNO autorizado |
+| PUT | /ejercicios/{ejercicioId}/contenido | COACH |
 
-- openapi.yaml: OpenAPI 3 de todas las operaciones del MVP, esquemas, ejemplos, errores y bearerAuth. Validar en Swagger Editor.
-- gym.postman_collection.json: login, CRUD de rutinas y alimentación, sin token (401), rol insuficiente (403) y datos inválidos (400). Todas las pruebas deben pasar en Collection Runner.
-- Entorno de ejemplo de Postman sin tokens, contraseñas ni secretos reales.
+El contrato incluye bearerAuth, paginación, modelos, validaciones y errores 400, 401, 403, 404 y 409. Las operaciones se integran con `ServicioAlimentacion` y `ServicioContenido`. Todavía no hay adaptadores HTTP ni Swagger UI en ejecución.
 
-## Reparto
-
-- Integrante 1: autenticación y rutinas, con sus pruebas.
-- Integrante 2: alimentación y ejercicios, consolidación de OpenAPI y colección Postman.
-- Ambos: acordar rutas, formato de errores, roles, pertenencia de datos y campos.
-
-No se incluye un contrato vacío como si fuera una API terminada. Añadir aquí los archivos cuando las operaciones estén definidas.
+La especificación global debe incorporar acceso, alumnos y rutinas. La colección Postman queda pendiente del servidor integrado y debe cubrir login, CRUD, datos inválidos, token ausente o vencido, rol incorrecto, pertenencia y conflictos. No se incluyen resultados HTTP simulados.

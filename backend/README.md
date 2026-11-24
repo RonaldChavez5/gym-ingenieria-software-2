@@ -1,17 +1,29 @@
 # Backend
 
-Implementación pendiente. No existe aún una aplicación ejecutable.
+Dominio y servicios de aplicación para alimentación y contenido de ejercicios en Java 17, sin dependencias externas.
 
-## Responsabilidades
+## Pruebas
 
-- Integrante 1: registro, login, JWT, roles, configuración y CRUD de rutinas.
-- Integrante 2: CRUD de alimentación y contenido multimedia de ejercicios.
+Con un JDK 17 o superior, desde la raíz del repositorio:
 
-## Al iniciar
+```sh
+sh backend/probar.sh
+```
 
-1. Confirmar tecnologías y registrar versiones exactas. La guía recomienda Java 17+, Spring Boot y Spring Security.
-2. Separar controladores, casos de uso, dominio y repositorios según la arquitectura acordada.
-3. Acordar modelos de Usuario, Alumno, Ejercicio, Rutina y PlanAlimentacion.
-4. Validar roles y pertenencia de datos; nunca permitir que un alumno lea planes ajenos.
-5. Configurar secretos por variables de entorno, hash de contraseñas, CORS y errores uniformes.
-6. Añadir instrucciones reales de ejecución y pruebas al README principal.
+En Windows con PowerShell:
+
+```powershell
+Set-Location backend
+New-Item -ItemType Directory -Force build/classes | Out-Null
+Get-ChildItem src/main/java,src/test/java -Recurse -Filter *.java | ForEach-Object { $_.FullName } | Set-Content build/fuentes.txt
+javac --release 17 -encoding UTF-8 -d build/classes '@build/fuentes.txt'
+java -cp build/classes co.edu.unal.gym.ModuloTest
+```
+
+Las 32 pruebas verifican validación de agregados, permisos, relaciones revocadas, aislamiento, paginación y conflictos de versión. Los repositorios en memoria pertenecen a las pruebas. Las pruebas de dominio y aplicación no sustituyen las pruebas HTTP con Postman.
+
+## Integración
+
+Implementar los puertos `Acceso`, `ServicioAlimentacion.Repositorio` y `ServicioContenido.Repositorio` con los módulos de alumnos, rutinas y persistencia. La identidad debe proceder del JWT validado. Reemplazar, guardar y eliminar requieren comparación atómica de la versión esperada.
+
+Este módulo todavía no inicia un servidor HTTP y no incluye autenticación ni base de datos. El [contrato OpenAPI](../api/openapi-alimentacion.yaml) define las operaciones para los controladores. Consultar [calidad e integración](../docs/calidad-alimentacion.md).

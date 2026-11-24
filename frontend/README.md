@@ -1,11 +1,9 @@
-# Cliente y wireframes
+# Cliente
 
-Implementación pendiente. Primero definir el modelo de cliente y diseñar todas las pantallas del MVP en web y móvil.
+Referencias de diseño para alimentación y contenido de ejercicios:
 
-- Integrante 1: acceso, alumnos y rutinas; recorrido del coach.
-- Integrante 2: inicio del alumno, alimentación, contenido de ejercicios y estilos compartidos; recorrido del alumno.
-- Ambos: acordar navegación, componentes, datos de ejemplo y permisos.
+- [Wireframes web](wireframes-web.svg).
+- [Wireframes móvil](wireframes-movil.svg).
+- [Navegación y estados de interfaz](../docs/experiencia-usuario.md).
 
-Enlace de solo lectura a Figma/Penpot: pendiente.
-
-La entrega del Prototipo 1 exige wireframes web y móvil. La parte implementada requerida es la API segura; este directorio no representa un frontend terminado.
+Los SVG se pueden abrir en el navegador y son de solo lectura. Incluyen inicio del alumno, consulta de alimentación, edición del plan, detalle del ejercicio y edición de contenido. La implementación del cliente y la integración con las vistas de acceso y rutinas están pendientes.
