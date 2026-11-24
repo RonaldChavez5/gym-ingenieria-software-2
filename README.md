@@ -4,33 +4,41 @@ Aplicación para que un coach gestione sus alumnos, asigne rutinas y planes de a
 
 ## Estado
 
-El módulo de alimentación y contenido incluye dominio y servicios de aplicación en Java 17, validaciones, permisos por pertenencia, control optimista de versiones y 32 pruebas. Los adaptadores HTTP, la autenticación JWT, la persistencia y el cliente funcional están pendientes de integración.
+- **Acceso, alumnos y rutinas (integrante 1):** backend Spring Boot con registro, login con JWT de 15 minutos, BCrypt, roles COACH/ALUMNO con 401 y 403 diferenciados, asignación coach–alumno, catálogo de ejercicios y CRUD de rutinas con control optimista de versión. Persistencia JDBC (H2 o PostgreSQL), CORS, errores sin trazas y secretos por variables de entorno. Incluye 66 pruebas de dominio y aplicación, pruebas HTTP con MockMvc, OpenAPI y colección Postman.
+- **Alimentación y contenido (integrante 2):** dominio y servicios en Java 17 con 32 pruebas. Faltan sus adaptadores JDBC y controladores; el backend ya les provee `Acceso`, la identidad del JWT y el manejo de errores.
 
-## Ejecución de pruebas
+## Ejecución
 
-Requiere un JDK 17 o superior:
+Requiere JDK 17 o superior y Maven 3.9.
 
 ```sh
 git clone https://github.com/RonaldChavez5/gym-ingenieria-software-2.git
-cd gym-ingenieria-software-2
-git switch feature/alimentacion-contenido
-sh backend/probar.sh
+cd gym-ingenieria-software-2/backend
+cp .env.example .env          # cambiar valores; JWT_SECRET con: openssl rand -base64 48
+mvn spring-boot:run
 ```
 
-[Instrucciones de backend y PowerShell](backend/README.md).
+- API: <http://localhost:8080/api> · Swagger UI: <http://localhost:8080/swagger-ui.html> · Salud: <http://localhost:8080/actuator/health>
+- Pruebas: `mvn test` (completas) o `sh backend/probar.sh` (dominio y aplicación, sin Maven).
+- Variables de entorno y detalles: [backend](backend/README.md). Colección Postman: [api](api/README.md).
 
 ## Documentación
 
 | Entregable | Archivo |
 |---|---|
 | División del trabajo | [Responsabilidades](Division_trabajo_Gym_Prototipo1.pdf) |
+| Visión, roles, permisos e historias HU01–HU05 | [Requisitos de acceso y rutinas](docs/requisitos-acceso-rutinas.md) |
 | Historias HU06–HU10 | [Requisitos y aceptación](docs/requisitos-alimentacion.md) |
 | MVP y versiones | [Story map](docs/story-map.md) |
 | Glosario, contextos, agregados, clases y Builder | [Dominio](docs/dominio.md) |
+| Componentes, estilos, modelo de cliente, agregado Rutina, SOLID, Adapter, seguridad y TLS | [Arquitectura](docs/arquitectura.md) |
+| Seguridad y disponibilidad | [Calidad de acceso y rutinas](docs/calidad-acceso-rutinas.md) |
 | Rendimiento e integración | [Calidad](docs/calidad-alimentacion.md) |
 | Navegación y estados | [Experiencia de usuario](docs/experiencia-usuario.md) |
 | Diseño web y móvil | [Wireframes](frontend/README.md) |
-| Contrato de ocho operaciones | [OpenAPI](api/openapi-alimentacion.yaml) |
+| Contrato de acceso y rutinas (16 operaciones) | [OpenAPI](api/openapi-acceso-rutinas.yaml) |
+| Contrato de alimentación (ocho operaciones) | [OpenAPI](api/openapi-alimentacion.yaml) |
+| Pruebas Postman | [Colección](api/postman/gym-acceso-rutinas.postman_collection.json) |
 | Requisitos de entrega global | [Lista de verificación](docs/README.md) |
 
 ## Equipo
@@ -45,4 +53,4 @@ Seguir la [guía de contribución](CONTRIBUTING.md). Trabajar en ramas y revisar
 
 ## Integración pendiente
 
-Completar las historias y vistas de acceso y rutinas; acordar versiones de Spring Boot y base de datos; implementar los puertos de acceso y persistencia; conectar los controladores; ejecutar Postman y pruebas de calidad sobre la API. Registrar nombres, estimaciones del equipo y tablero GitHub Projects. Consolidar el documento final y el segundo patrón GoF con el trabajo del otro módulo.
+Implementar los repositorios JDBC y controladores de alimentación y contenido sobre la base común (ver [backend](backend/README.md#integración-del-módulo-de-alimentación-y-contenido)). Consolidar un solo `openapi.yaml` y una sola colección Postman. Registrar nombres, estimaciones del equipo (Planning Poker) y tablero GitHub Projects. Consolidar el documento final.

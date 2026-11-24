@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="4170" viewBox="0 0 1040 4170">
+<style>text{font-family:Arial,sans-serif;fill:#181818}.title{font-size:24px;font-weight:700}.body{font-size:17px}.small{font-size:14px;fill:#555}.nav{font-size:16px;font-weight:700}.err{font-size:14px;fill:#a00}</style>
+<rect width="1040" height="4170" fill="#efefef"/>
+<text x="40" y="44" class="title">GYM · Acceso, alumnos y rutinas · web · 960 px</text>
+<g transform="translate(40,90)">
+<rect width="960" height="620" fill="white" stroke="#333"/>
+<rect width="960" height="58" fill="#222"/>
+<text x="20" y="37" style="font:700 20px Arial;fill:white">GYM</text>
+<text x="270" y="100" class="title">Crear cuenta de alumno</text>
+<text x="270" y="146" class="small">El registro crea cuentas de alumno. Las cuentas de coach</text>
+<text x="270" y="168" class="small">las prepara el equipo.</text>
+<text x="270" y="194" class="small">Nombre</text>
+<rect x="270" y="200" width="420" height="36" rx="4" fill="white" stroke="#b0b0b0"/>
+<text x="280" y="224" class="body">Ana Pérez</text>
+<text x="270" y="260" class="small">Correo</text>
+<rect x="270" y="266" width="420" height="36" rx="4" fill="white" stroke="#b0b0b0"/>
+<text x="280" y="290" class="body">ana@correo</text>
+<text x="270" y="326" class="small">Clave</text>
+<rect x="270" y="332" width="420" height="36" rx="4" fill="white" stroke="#a00"/>
+<text x="280" y="356" class="body">••••</text>
+<text x="270" y="386" class="err">Entre 8 y 72 caracteres, con letras y números</text>
+<rect x="270" y="398" width="420" height="44" rx="4" fill="#222"/>
+<text x="480" y="426" text-anchor="middle" style="font:700 16px Arial;fill:white">Registrarme</text>
+<text x="270" y="472" class="body">¿Ya tienes cuenta? Inicia sesión &gt;</text>
+<text x="270" y="574" class="small">01 · Público · Registro (POST /auth/registro) · error 400</text>
+<text x="270" y="594" class="small">por campo, 409 si el correo existe</text></g>
+<g transform="translate(40,750)">
+<rect width="960" height="620" fill="white" stroke="#333"/>
+<rect width="960" height="58" fill="#222"/>
+<text x="20" y="37" style="font:700 20px Arial;fill:white">GYM</text>
+<text x="270" y="100" class="title">Iniciar sesión</text>
+<text x="270" y="144" class="small">Correo</text>
+<rect x="270" y="150" width="420" height="36" rx="4" fill="white" stroke="#b0b0b0"/>
+<text x="280" y="174" class="body">coach@gym.local</text>
+<text x="270" y="210" class="small">Clave</text>
+<rect x="270" y="216" width="420" height="36" rx="4" fill="white" stroke="#b0b0b0"/>
+<text x="280" y="240" class="body">••••••••••</text>
+<rect x="270" y="262" width="420" height="40" rx="4" fill="#fbeaea" stroke="#a00"/>
+<text x="280" y="288" class="err">Credenciales inválidas</text>
+<rect x="270" y="314" width="420" height="44" rx="4" fill="#222"/>
+<text x="480" y="342" text-anchor="middle" style="font:700 16px Arial;fill:white">Entrar</text>
+<text x="270" y="388" class="body">¿No tienes cuenta? Regístrate &gt;</text>
+<text x="270" y="416" class="small">Coach → Mis alumnos · Alumno → Inicio del alumno</text>
+<text x="270" y="574" class="small">02 · Público · Login (POST /auth/login) · mensaje único</text>
+<text x="270" y="594" class="small">sin revelar si el correo existe</text></g>
+<g transform="translate(40,1410)">
+<rect width="960" height="620" fill="white" stroke="#333"/>
+<rect width="960" height="58" fill="#222"/>
+<text x="20" y="37" style="font:700 20px Arial;fill:white">GYM</text>
+<text x="840" y="36" style="font:15px Arial;fill:white">Mi cuenta</text>
+<path d="M200 58 V620" stroke="#ccc"/>
+<text x="20" y="115" class="nav" text-decoration="underline">Alumnos</text>
+<text x="20" y="165" class="nav">Ejercicios</text>
+<text x="20" y="215" class="nav">Rutinas</text>
+<text x="225" y="100" class="title">Mis alumnos</text>
+<text x="225" y="144" class="small">Asignar alumno por correo</text>
+<rect x="225" y="150" width="713" height="36" rx="4" fill="white" stroke="#b0b0b0"/>
+<text x="235" y="174" class="body">ana@correo.test</text>
+<rect x="225" y="196" width="200" height="44" rx="4" fill="#222"/>
+<text x="325" y="224" text-anchor="middle" style="font:700 16px Arial;fill:white">Asignar</text>
+<rect x="225" y="254" width="713" height="36" rx="4" fill="#f0f0f0" stroke="#b0b0b0"/>
+<text x="235" y="278" class="body">Ana Pérez</text>
+<text x="928" y="278" class="small" text-anchor="end">desde 24 nov &gt;</text>
+<rect x="225" y="299" width="713" height="36" rx="4" fill="#f0f0f0" stroke="#b0b0b0"/>
+<text x="235" y="323" class="body">Bruno Díaz</text>
+<text x="928" y="323" class="small" text-anchor="end">desde 10 nov &gt;</text>
+<rect x="225" y="344" width="713" height="36" rx="4" fill="#f0f0f0" stroke="#b0b0b0"/>
+<text x="235" y="368" class="body">Carla Gómez</text>
+<text x="928" y="368" class="small" text-anchor="end">desde 2 nov &gt;</text>
+<text x="225" y="405" class="small">Anterior · Página 1 · Siguiente</text>
+<text x="225" y="594" class="small">03 · Coach · Lista de alumnos (GET /alumnos, POST /alumnos/asignaciones)</text></g>
+<g transform="translate(40,2070)">
+<rect width="960" height="620" fill="white" stroke="#333"/>
+<rect width="960" height="58" fill="#222"/>
+<text x="20" y="37" style="font:700 20px Arial;fill:white">GYM</text>
+<text x="840" y="36" style="font:15px Arial;fill:white">Mi cuenta</text>
+<path d="M200 58 V620" stroke="#ccc"/>
+<text x="20" y="115" class="nav" text-decoration="underline">Alumnos</text>
+<text x="20" y="165" class="nav">Ejercicios</text>
+<text x="20" y="215" class="nav">Rutinas</text>
+<text x="225" y="100" class="title">Ana Pérez</text>
+<rect x="225" y="130" width="713" height="36" rx="4" fill="white" stroke="#b0b0b0"/>
+<text x="235" y="154" class="body">ana@correo.test</text>
+<rect x="225" y="175" width="713" height="36" rx="4" fill="white" stroke="#b0b0b0"/>
+<text x="235" y="199" class="body">Asignada desde 24 noviembre</text>
+<text x="225" y="236" class="nav">Rutinas</text>
+<rect x="225" y="248" width="713" height="36" rx="4" fill="#f0f0f0" stroke="#b0b0b0"/>
+<text x="235" y="272" class="body">Fuerza tren inferior · L, J</text>
+<text x="928" y="272" class="small" text-anchor="end">v0 &gt;</text>
+<rect x="225" y="293" width="713" height="36" rx="4" fill="#f0f0f0" stroke="#b0b0b0"/>
+<text x="235" y="317" class="body">Movilidad · S</text>
+<text x="928" y="317" class="small" text-anchor="end">v2 &gt;</text>
+<rect x="225" y="338" width="200" height="44" rx="4" fill="#222"/>
+<text x="325" y="366" text-anchor="middle" style="font:700 16px Arial;fill:white">Nueva rutina</text>
+<rect x="441" y="338" width="200" height="44" rx="4" fill="white" stroke="#333"/>
+<text x="541" y="366" text-anchor="middle" style="font:16px Arial">Plan de alimentación</text>
+<text x="225" y="412" class="err">Revocar asignación</text>
+<text x="225" y="594" class="small">04 · Coach · Detalle de alumno (GET /alumnos/{id}, GET /alumnos/{id}/rutinas)</text></g>
+<g transform="translate(40,2730)">
+<rect width="960" height="740" fill="white" stroke="#333"/>
+<rect width="960" height="58" fill="#222"/>
+<text x="20" y="37" style="font:700 20px Arial;fill:white">GYM</text>
+<text x="840" y="36" style="font:15px Arial;fill:white">Mi cuenta</text>
+<path d="M200 58 V740" stroke="#ccc"/>
+<text x="20" y="115" class="nav">Alumnos</text>
+<text x="20" y="165" class="nav">Ejercicios</text>
+<text x="20" y="215" class="nav" text-decoration="underline">Rutinas</text>
+<text x="225" y="100" class="title">Editar rutina · Ana Pérez</text>
+<text x="225" y="144" class="small">Nombre</text>
+<rect x="225" y="150" width="713" height="36" rx="4" fill="white" stroke="#b0b0b0"/>
+<text x="235" y="174" class="body">Fuerza tren inferior</text>
+<text x="225" y="210" class="small">Objetivo</text>
+<rect x="225" y="216" width="713" height="36" rx="4" fill="white" stroke="#b0b0b0"/>
+<text x="235" y="240" class="body">Ganar fuerza base</text>
+<text x="225" y="276" class="small">Días</text>
+<rect x="225" y="284" width="46" height="32" rx="16" fill="#222" stroke="#333"/>
+<text x="248" y="305" text-anchor="middle" style="font:14px Arial;fill:white">L</text>
+<rect x="277" y="284" width="46" height="32" rx="16" fill="white" stroke="#333"/>
+<text x="300" y="305" text-anchor="middle" style="font:14px Arial;fill:#181818">M</text>
+<rect x="329" y="284" width="46" height="32" rx="16" fill="white" stroke="#333"/>
+<text x="352" y="305" text-anchor="middle" style="font:14px Arial;fill:#181818">X</text>
+<rect x="381" y="284" width="46" height="32" rx="16" fill="#222" stroke="#333"/>
+<text x="404" y="305" text-anchor="middle" style="font:14px Arial;fill:white">J</text>
+<rect x="433" y="284" width="46" height="32" rx="16" fill="white" stroke="#333"/>
+<text x="456" y="305" text-anchor="middle" style="font:14px Arial;fill:#181818">V</text>
+<rect x="485" y="284" width="46" height="32" rx="16" fill="white" stroke="#333"/>
+<text x="508" y="305" text-anchor="middle" style="font:14px Arial;fill:#181818">S</text>
+<rect x="537" y="284" width="46" height="32" rx="16" fill="white" stroke="#333"/>
+<text x="560" y="305" text-anchor="middle" style="font:14px Arial;fill:#181818">D</text>
+<rect x="225" y="330" width="713" height="34" fill="#f0f0f0" stroke="#b0b0b0"/>
+<text x="233" y="352" class="small" style="font-weight:700">#</text>
+<text x="262" y="352" class="small" style="font-weight:700">Ejercicio</text>
+<text x="438" y="352" class="small" style="font-weight:700">Series</text>
+<text x="506" y="352" class="small" style="font-weight:700">Reps</text>
+<text x="574" y="352" class="small" style="font-weight:700">Descanso</text>
+<text x="662" y="352" class="small" style="font-weight:700">Notas</text>
+<text x="877" y="352" class="small" style="font-weight:700"></text>
+<rect x="225" y="364" width="713" height="34" fill="white" stroke="#b0b0b0"/>
+<text x="233" y="386" style="font:15px Arial">1</text>
+<text x="262" y="386" style="font:15px Arial">Sentadilla</text>
+<text x="438" y="386" style="font:15px Arial">4</text>
+<text x="506" y="386" style="font:15px Arial">10</text>
+<text x="574" y="386" style="font:15px Arial">90 s</text>
+<text x="662" y="386" style="font:15px Arial">Controlar la bajada</text>
+<text x="877" y="386" style="font:15px Arial">↑ ↓ ✕</text>
+<rect x="225" y="398" width="713" height="34" fill="white" stroke="#b0b0b0"/>
+<text x="233" y="420" style="font:15px Arial">2</text>
+<text x="262" y="420" style="font:15px Arial">Remo con barra</text>
+<text x="438" y="420" style="font:15px Arial">0</text>
+<text x="506" y="420" style="font:15px Arial">12</text>
+<text x="574" y="420" style="font:15px Arial">60 s</text>
+<text x="662" y="420" style="font:15px Arial"></text>
+<text x="877" y="420" style="font:15px Arial">↑ ↓ ✕</text>
+<text x="225" y="444" class="err">ejercicios[1].series: entre 1 y 10</text>
+<rect x="225" y="460" width="713" height="36" rx="4" fill="#f0f0f0" stroke="#b0b0b0"/>
+<text x="235" y="484" class="body">+ Agregar ejercicio del catálogo</text>
+<rect x="225" y="505" width="200" height="44" rx="4" fill="#222"/>
+<text x="325" y="533" text-anchor="middle" style="font:700 16px Arial;fill:white">Guardar</text>
+<rect x="441" y="505" width="200" height="44" rx="4" fill="white" stroke="#333"/>
+<text x="541" y="533" text-anchor="middle" style="font:16px Arial">Cancelar</text>
+<text x="225" y="579" class="err">Si otra sesión cambió la rutina: &#x27;Hay una versión más reciente&#x27; + Recargar (409)</text>
+<text x="225" y="714" class="small">05 · Coach · Crear/editar rutina (POST /alumnos/{id}/rutinas, PUT /rutinas/{id} con versión)</text></g>
+<g transform="translate(40,3510)">
+<rect width="960" height="620" fill="white" stroke="#333"/>
+<rect width="960" height="58" fill="#222"/>
+<text x="20" y="37" style="font:700 20px Arial;fill:white">GYM</text>
+<text x="840" y="36" style="font:15px Arial;fill:white">Mi cuenta</text>
+<path d="M200 58 V620" stroke="#ccc"/>
+<text x="20" y="115" class="nav">Inicio</text>
+<text x="20" y="165" class="nav">Alimentación</text>
+<text x="20" y="215" class="nav" text-decoration="underline">Rutinas</text>
+<text x="225" y="100" class="title">Mi rutina</text>
+<rect x="225" y="130" width="713" height="36" rx="4" fill="white" stroke="#b0b0b0"/>
+<text x="235" y="154" class="body">Fuerza tren inferior</text>
+<rect x="225" y="175" width="713" height="36" rx="4" fill="white" stroke="#b0b0b0"/>
+<text x="235" y="199" class="body">Lunes y jueves · Objetivo: ganar fuerza base</text>
+<rect x="225" y="220" width="713" height="36" rx="4" fill="#f0f0f0" stroke="#b0b0b0"/>
+<text x="235" y="244" class="body">1. Sentadilla · 4 × 10 · descanso 90 s</text>
+<text x="928" y="244" class="small" text-anchor="end">Ver &gt;</text>
+<text x="225" y="281" class="small">Controlar la bajada</text>
+<rect x="225" y="293" width="713" height="36" rx="4" fill="#f0f0f0" stroke="#b0b0b0"/>
+<text x="235" y="317" class="body">2. Remo con barra · 3 × 12 · descanso 60 s</text>
+<text x="928" y="317" class="small" text-anchor="end">Ver &gt;</text>
+<text x="225" y="354" class="small">Sin rutinas: &#x27;Tu coach aún no te asigna rutinas&#x27;</text>
+<text x="225" y="594" class="small">06 · Alumno · Consulta de rutina (GET /alumno/rutinas) · &#x27;Ver&#x27; abre el detalle del ejercicio</text></g>
+</svg>
