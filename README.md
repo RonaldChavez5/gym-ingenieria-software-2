@@ -36,8 +36,8 @@ mvn spring-boot:run
 | Rendimiento e integración | [Calidad](docs/calidad-alimentacion.md) |
 | Navegación y estados | [Experiencia de usuario](docs/experiencia-usuario.md) |
 | Diseño web y móvil | [Wireframes](frontend/README.md) |
-| Contrato de acceso y rutinas (16 operaciones) | [OpenAPI](api/openapi-acceso-rutinas.yaml) |
-| Contrato de alimentación (ocho operaciones) | [OpenAPI](api/openapi-alimentacion.yaml) |
+| Contrato consolidado de la API (24 operaciones) | [openapi.yaml](api/openapi.yaml) |
+| Contratos por módulo (referencia) | [Acceso y rutinas](api/openapi-acceso-rutinas.yaml) · [Alimentación](api/openapi-alimentacion.yaml) |
 | Pruebas Postman | [Colección](api/postman/gym.postman_collection.json) |
 | Requisitos de entrega global | [Lista de verificación](docs/README.md) |
 
@@ -55,4 +55,4 @@ Seguir la [guía de contribución](CONTRIBUTING.md). Trabajar en ramas y revisar
 
 La API integrada está documentada en [openapi.yaml](api/openapi.yaml), con 24 operaciones. La [colección Postman](api/postman/gym.postman_collection.json) contiene 67 peticiones. El [documento consolidado](docs/documento-final.pdf) reúne requisitos, UX, arquitectura, dominio, API, pruebas y riesgos.
 
-El [tablero GitHub Projects](https://github.com/users/RonaldChavez5/projects/2) contiene las diez historias con responsable y versión. Quedan pendientes la sesión real de Planning Poker, el acceso del profesor y la revisión de los pull requests antes de integrar a `main`. El cliente funcional corresponde al Prototipo 2; este prototipo entrega sus wireframes.
+El [tablero GitHub Projects](https://github.com/users/RonaldChavez5/projects/2) contiene las diez historias con responsable y versión. Los módulos están integrados en `main` mediante pull requests revisados. El cliente funcional corresponde al Prototipo 2; este prototipo entrega sus wireframes.

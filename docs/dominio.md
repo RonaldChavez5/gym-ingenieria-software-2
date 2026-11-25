@@ -31,14 +31,28 @@
 
 ```mermaid
 flowchart TD
-    I[Identidad y acceso] -->|Identidad verificada| A[Alimentación]
-    I -->|Identidad verificada| C[Contenido]
-    S[Seguimiento] -->|Relación vigente| A
-    S -->|Relación vigente| C
-    E[Entrenamiento] -->|Propiedad y asignación| C
+    I["Identidad y acceso<br/>U · Open Host Service"]
+    S["Seguimiento<br/>U · Open Host Service"]
+    E["Entrenamiento<br/>D de Identidad y Seguimiento · U de Contenido"]
+    A["Alimentación<br/>D · ACL (puerto Acceso)"]
+    C["Contenido<br/>D · ACL (puerto Acceso)"]
+    I -->|identidad verificada| E
+    I -->|identidad verificada| A
+    I -->|identidad verificada| C
+    S -->|relación vigente| E
+    S -->|relación vigente| A
+    S -->|relación vigente| C
+    E -->|Customer/Supplier: propiedad y asignación| C
 ```
 
-Identidad, Seguimiento y Entrenamiento son proveedores de contratos. Alimentación y Contenido consumen esos contratos sin compartir entidades ni tablas. El puerto `Acceso` adapta las consultas de pertenencia y aísla los modelos externos; sus implementaciones deben consultar las fuentes reales y fallar de forma cerrada si no pueden verificar el permiso.
+| Relación | Tipo | Cómo se implementa |
+|---|---|---|
+| Identidad y acceso → todos | Open Host Service (U) | Identidad publicada como JWT validado; `ResolutorIdentidad` la traduce a `Acceso.Identidad`. |
+| Seguimiento → Entrenamiento, Alimentación, Contenido | Open Host Service (U) | Consulta de relación vigente `alumnoAsignado(coachId, alumnoId)`. |
+| Entrenamiento → Contenido | Customer/Supplier | Contenido pide `ejercicioDelCoach` y `ejercicioAsignado`; Entrenamiento los provee sobre sus tablas. |
+| Alimentación y Contenido como consumidores | Anticorruption Layer (D) | El puerto `Acceso` y su adaptador `AccesoJdbc` impiden que entidades o tablas externas entren en sus agregados. |
+
+U = upstream (proveedor), D = downstream (consumidor). Identidad, Seguimiento y Entrenamiento son proveedores de contratos. Alimentación y Contenido consumen esos contratos sin compartir entidades ni tablas. Las implementaciones del puerto `Acceso` deben consultar las fuentes reales y fallar de forma cerrada si no pueden verificar el permiso.
 
 ## Agregados e invariantes
 

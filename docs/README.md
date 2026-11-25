@@ -16,11 +16,13 @@ Pablo Luna: acceso, alumnos y rutinas. Ronald Chávez: alimentación, contenido 
 - [x] README de ejecución y pruebas reproducibles.
 - [x] Documento consolidado de máximo veinte páginas.
 
+- [x] Pull requests revisados e integrados en `main`.
+- [x] Acceso del profesor al repositorio y al tablero.
+- [x] Estimaciones Fibonacci acordadas en Planning Poker (41 puntos en total).
+- [x] Colección ejecutada en el Collection Runner de Postman: 114 pruebas en verde (Anexo B del documento).
+
 ## Pendientes conjuntos
 
-- [ ] Acordar y registrar estimaciones Fibonacci mediante Planning Poker.
-- [ ] Revisar los pull requests e integrar las ramas.
-- [ ] Confirmar acceso del profesor al repositorio y al tablero.
 - [ ] Preparar la sustentación: cinco minutos de presentación, cinco de demo y cinco de preguntas.
 
 [Documento consolidado](documento-final.pdf) · [Resultados de pruebas](pruebas.md) · [Tablero](https://github.com/users/RonaldChavez5/projects/2) · [División del trabajo](../Division_trabajo_Gym_Prototipo1.pdf).
