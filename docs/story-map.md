@@ -21,15 +21,16 @@
 
 | Historia | Estimación del equipo | Aspectos para discutir |
 |---|---|---|
-| HU01 | Pendiente | Política de clave, correo duplicado y rol forzado. |
-| HU02 | Pendiente | Duración del token, 401 frente a 403, mensaje único de error. |
-| HU03 | Pendiente | Asignación por correo, conflicto con otro coach y revocación. |
-| HU04 | Pendiente | Catálogo de ejercicios, invariantes, versión; dividir si supera 8 puntos. |
-| HU05 | Pendiente | Endpoint exclusivo del alumno, estado vacío y orden de ejercicios. |
-| HU06 | Pendiente | Composición de comidas, validación y asignación. |
-| HU07 | Pendiente | Edición, eliminación y conflictos concurrentes. |
-| HU08 | Pendiente | Paginación, estado vacío y permisos. |
-| HU09 | Pendiente | Propiedad del ejercicio y validación de enlaces. |
-| HU10 | Pendiente | Asignación de rutina y fallos del recurso externo. |
+| HU01 | 3 | Política de clave, correo duplicado y rol forzado. |
+| HU02 | 5 | Duración del token, 401 frente a 403, mensaje único de error. |
+| HU03 | 5 | Asignación por correo, conflicto con otro coach y revocación. |
+| HU04 | 8 | Catálogo de ejercicios, invariantes, versión; dividir si supera 8 puntos. |
+| HU05 | 2 | Endpoint exclusivo del alumno, estado vacío y orden de ejercicios. |
+| HU06 | 5 | Composición de comidas, validación y asignación. |
+| HU07 | 5 | Edición, eliminación y conflictos concurrentes. |
+| HU08 | 2 | Paginación, estado vacío y permisos. |
+| HU09 | 3 | Propiedad del ejercicio y validación de enlaces. |
+| HU10 | 3 | Asignación de rutina y fallos del recurso externo. |
+| **Total MVP** | **41** | |
 
-Usar Planning Poker con 1, 2, 3, 5, 8 y 13 puntos: presentar la historia, votar de forma independiente, discutir extremos y repetir hasta acordar. Registrar en GitHub Projects la estimación acordada, responsable, versión y estado: Pendiente, En curso, En revisión o Terminado. El [tablero Gym · Prototipo 1](https://github.com/users/RonaldChavez5/projects/2) contiene HU01–HU10, con responsable y versión en cada tarjeta. Las historias permanecen en curso hasta la revisión e integración. Los puntos siguen pendientes de la sesión conjunta; los valores no representan horas.
+Usar Planning Poker con 1, 2, 3, 5, 8 y 13 puntos: presentar la historia, votar de forma independiente, discutir extremos y repetir hasta acordar. Registrar en GitHub Projects la estimación acordada, responsable, versión y estado: Pendiente, En curso, En revisión o Terminado. El [tablero Gym · Prototipo 1](https://github.com/users/RonaldChavez5/projects/2) contiene HU01–HU10, con responsable y versión en cada tarjeta. Las estimaciones son las acordadas por el equipo en Planning Poker; los valores no representan horas. HU04 quedó en 8 puntos, el límite acordado, por lo que no se dividió.
