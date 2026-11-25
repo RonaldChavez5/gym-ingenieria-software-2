@@ -5,7 +5,7 @@ Aplicación para que un coach gestione sus alumnos, asigne rutinas y planes de a
 ## Estado
 
 - **Acceso, alumnos y rutinas (integrante 1):** backend Spring Boot con registro, login con JWT de 15 minutos, BCrypt, roles COACH/ALUMNO con 401 y 403 diferenciados, asignación coach–alumno, catálogo de ejercicios y CRUD de rutinas con control optimista de versión. Persistencia JDBC (H2 o PostgreSQL), CORS, errores sin trazas y secretos por variables de entorno. Incluye 66 pruebas de dominio y aplicación, pruebas HTTP con MockMvc, OpenAPI y colección Postman.
-- **Alimentación y contenido (integrante 2):** dominio y servicios en Java 17 con 32 pruebas. Faltan sus adaptadores JDBC y controladores; el backend ya les provee `Acceso`, la identidad del JWT y el manejo de errores.
+- **Alimentación y contenido (integrante 2):** CRUD de planes y contenido multimedia con controladores REST, validación, permisos JWT, repositorios JDBC y control atómico de versiones. Incluye 32 comprobaciones de dominio y aplicación y pruebas de integración HTTP con H2.
 
 ## Ejecución
 
@@ -38,19 +38,21 @@ mvn spring-boot:run
 | Diseño web y móvil | [Wireframes](frontend/README.md) |
 | Contrato de acceso y rutinas (16 operaciones) | [OpenAPI](api/openapi-acceso-rutinas.yaml) |
 | Contrato de alimentación (ocho operaciones) | [OpenAPI](api/openapi-alimentacion.yaml) |
-| Pruebas Postman | [Colección](api/postman/gym-acceso-rutinas.postman_collection.json) |
+| Pruebas Postman | [Colección](api/postman/gym.postman_collection.json) |
 | Requisitos de entrega global | [Lista de verificación](docs/README.md) |
 
 ## Equipo
 
 | Responsable | Alcance |
 |---|---|
-| Integrante 1 | Acceso, JWT, alumnos, rutinas, arquitectura y configuración común. |
-| Integrante 2 | Alimentación, contenido, DDD, wireframes de su módulo y consolidación de OpenAPI, Postman y documento. |
+| Pablo Luna | Acceso, JWT, alumnos, rutinas, arquitectura y configuración común. |
+| Ronald Chávez | Alimentación, contenido, DDD, wireframes de su módulo y consolidación de OpenAPI, Postman y documento. |
 | Ambos | MVP, Planning Poker, revisión de pull requests, integración y sustentación. |
 
 Seguir la [guía de contribución](CONTRIBUTING.md). Trabajar en ramas y revisar los cambios antes de integrarlos. No subir secretos ni archivos `.env`.
 
-## Integración pendiente
+## Entrega conjunta
 
-Implementar los repositorios JDBC y controladores de alimentación y contenido sobre la base común (ver [backend](backend/README.md#integración-del-módulo-de-alimentación-y-contenido)). Consolidar un solo `openapi.yaml` y una sola colección Postman. Registrar nombres, estimaciones del equipo (Planning Poker) y tablero GitHub Projects. Consolidar el documento final.
+La API integrada está documentada en [openapi.yaml](api/openapi.yaml), con 24 operaciones. La [colección Postman](api/postman/gym.postman_collection.json) contiene 67 peticiones. El [documento consolidado](docs/documento-final.pdf) reúne requisitos, UX, arquitectura, dominio, API, pruebas y riesgos.
+
+El [tablero GitHub Projects](https://github.com/users/RonaldChavez5/projects/2) contiene las diez historias con responsable y versión. Quedan pendientes la sesión real de Planning Poker, el acceso del profesor y la revisión de los pull requests antes de integrar a `main`. El cliente funcional corresponde al Prototipo 2; este prototipo entrega sus wireframes.

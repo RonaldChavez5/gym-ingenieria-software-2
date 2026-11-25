@@ -2,12 +2,7 @@
 
 Swagger UI en ejecución: <http://localhost:8080/swagger-ui.html>.
 
-| Contrato | Responsable | Estado |
-|---|---|---|
-| [Acceso, alumnos, ejercicios y rutinas](openapi-acceso-rutinas.yaml) | Integrante 1 | Implementado y probado. |
-| [Alimentación y contenido](openapi-alimentacion.yaml) | Integrante 2 | Servicios listos; adaptadores HTTP pendientes. |
-
-Ambos son OpenAPI 3.0.3 válidos (verificados con `openapi-spec-validator`), comparten `bearerAuth`, el esquema `Error` y las respuestas 400, 401, 403, 404 y 409. La consolidación en un único `openapi.yaml` queda a cargo del integrante 2.
+El contrato principal es [openapi.yaml](openapi.yaml): OpenAPI 3.0.3, 24 operaciones, autenticación bearerAuth, ejemplos y errores 400, 401, 403, 404 y 409. Los contratos por módulo se conservan como referencia.
 
 ## Acceso, alumnos y rutinas
 
@@ -45,10 +40,18 @@ Ambos son OpenAPI 3.0.3 válidos (verificados con `openapi-spec-validator`), com
 
 ## Postman
 
-[`postman/gym-acceso-rutinas.postman_collection.json`](postman/gym-acceso-rutinas.postman_collection.json): 39 peticiones con pruebas automáticas en cuatro carpetas (Acceso, Alumnos, Ejercicios, Rutinas). Cubre login, CRUD de rutinas, 400, 401 (sin token y token alterado), 403 (rol y pertenencia), 404 y 409.
+Importar [gym.postman_collection.json](postman/gym.postman_collection.json). Incluye 67 peticiones en seis carpetas: Acceso, Alumnos, Ejercicios, Rutinas, Alimentación y Contenido.
 
-1. Arrancar el backend (ver [backend](../backend/README.md)).
-2. Importar la colección y ajustar `coachCorreo` y `coachClave` a `COACH_EMAIL` y `COACH_PASSWORD`.
-3. Ejecutar el Collection Runner en orden; cada corrida registra un alumno nuevo, así que puede repetirse.
+1. Arrancar el backend siguiendo [backend](../backend/README.md).
+2. Ajustar `baseUrl`, `coachCorreo` y `coachClave` a la instancia y sus variables `COACH_*`.
+3. Ejecutar todas las carpetas en orden en Collection Runner. Cada corrida registra un alumno nuevo; los identificadores y tokens se capturan automáticamente.
 
-Las pruebas de alimentación se agregarán a la colección cuando existan sus controladores.
+La ejecución comprueba login, CRUD de ambos recursos, errores de validación, autenticación, rol, pertenencia y versión. El contenido se consulta antes y después de asignar una rutina y tras revocar la relación con el coach.
+
+También se puede ejecutar con Newman:
+
+```sh
+npx newman run api/postman/gym.postman_collection.json --env-var coachCorreo=coach@gym.local --env-var coachClave=CLAVE_DE_DEMO
+```
+
+La colección de acceso y rutinas original se conserva para ejecutar ese módulo por separado.

@@ -144,4 +144,4 @@ Los nombres de parámetros muestran la responsabilidad de cada operación. Los t
 
 La creación de un plan reúne datos obligatorios, vigencia y una cantidad variable de comidas. `PlanAlimentacion.Builder` fija identidad, coach y alumno al iniciar la construcción, acumula los valores y crea un agregado validado en `build()`. `ServicioAlimentacion` utiliza el Builder para crear y actualizar, conservando la identidad en la actualización. Así la secuencia de ensamblaje queda separada de la validación del objeto resultante. Las validaciones también permanecen en el constructor del agregado para impedir estados inválidos por otras vías.
 
-Este módulo incorpora un patrón GoF. El segundo patrón requerido para el proyecto se define junto con el módulo de acceso y rutinas a partir de un problema real de ese módulo.
+El segundo patrón GoF es Adapter: `AccesoJdbc` adapta las consultas de pertenencia y `ResolutorIdentidad` adapta el JWT validado al puerto `Acceso`. Los participantes y el problema se detallan en `arquitectura.md`.
