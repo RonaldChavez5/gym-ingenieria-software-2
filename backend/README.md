@@ -22,7 +22,7 @@ mvn spring-boot:run
 ```
 
 - API: <http://localhost:8080/api>
-- Swagger UI: <http://localhost:8080/swagger-ui.html> (selector con los dos contratos de `api/`)
+- Swagger UI: <http://localhost:8080/swagger-ui.html> (contrato integrado de 24 operaciones)
 - Health check: <http://localhost:8080/actuator/health>
 
 Sin `DB_URL` se usa H2 en memoria: los datos se pierden al reiniciar y la cuenta de coach se crea de nuevo en cada arranque.
@@ -48,6 +48,7 @@ mvn test
 ```
 
 - `ApiAccesoRutinasTest`: pruebas HTTP de extremo a extremo con la seguridad real (registro, login, 400, 401, 403, 404, 409, CRUD de rutinas, CORS, health check).
+- `ApiAlimentacionTest`: JWT real, CRUD de planes, contenido, errores 400/401/403/404/409, paginación, revocación y comparación atómica de versión en JDBC.
 - `ModulosSinFrameworkTest`: ejecuta las suites sin dependencias de ambos módulos.
 
 Pruebas rápidas sin Maven (solo dominio y aplicación):
@@ -60,10 +61,12 @@ Sale `32 pruebas aprobadas` (alimentación y contenido) y `66 pruebas aprobadas 
 
 La colección Postman está en [`api/postman`](../api/postman). Con el backend en marcha, impórtela, ajuste `coachCorreo` y `coachClave` a sus variables `COACH_*` y ejecute el Collection Runner en orden.
 
-## Integración del módulo de alimentación y contenido
+## Alimentación y contenido
 
-Ya existen el bean `Acceso` (`AccesoJdbc`), la identidad por parámetro (`Acceso.Identidad` en cualquier controlador) y el manejo de `Fallo` (401/403/404/409). Falta:
+`ConfiguracionAlimentacion` compone ambos servicios con `AccesoJdbc`, `PlanesJdbc` y `ContenidoJdbc`. Los controladores obtienen identidad del JWT y validan el cuerpo antes de invocar los servicios. Las tablas se crean mediante `schema.sql`.
 
-1. Implementar `ServicioAlimentacion.Repositorio` y `ServicioContenido.Repositorio` con JDBC, siguiendo `RutinasJdbc` (UPDATE con `WHERE version = :esperada`) y agregar sus tablas a `schema.sql`.
-2. Registrar `ServicioAlimentacion` y `ServicioContenido` en `ConfiguracionAplicacion`.
-3. Escribir sus controladores según `api/openapi-alimentacion.yaml`. Las reglas de rol de `ConfiguracionSeguridad` ya cubren `/api/alumnos/{id}/planes` (COACH), `/api/alumno/planes` (ALUMNO) y `PUT`/`DELETE` (COACH).
+Cada agregado se guarda como JSON en una columna TEXT, junto con identificadores y versión en columnas relacionales. Esto conserva comidas y porciones en una sola escritura atómica, sin consultas por cada porción. Las claves foráneas conservan las referencias a usuarios y ejercicios. El índice `(alumno_id, id)` soporta la paginación estable. La actualización y eliminación incluyen la versión esperada en la condición SQL; una escritura obsoleta produce 409.
+
+El contenido guarda una URL HTTPS y su descripción. No almacena archivos ni descarga recursos externos. La versión -1 crea contenido; las versiones no negativas lo actualizan. La relación vigente y la presencia del ejercicio en una rutina se verifican en cada consulta del alumno.
+
+En entornos que impiden la conexión dinámica de agentes Java, ejecutar Maven con `-DargLine=-javaagent:/ruta/mockito-core-5.17.0.jar`; el archivo corresponde a la dependencia de pruebas descargada por Maven. No hace falta cambiar el código ni desactivar pruebas.

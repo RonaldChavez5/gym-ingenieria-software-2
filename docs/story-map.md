@@ -32,4 +32,4 @@
 | HU09 | Pendiente | Propiedad del ejercicio y validación de enlaces. |
 | HU10 | Pendiente | Asignación de rutina y fallos del recurso externo. |
 
-Usar Planning Poker con 1, 2, 3, 5, 8 y 13 puntos: presentar la historia, votar de forma independiente, discutir extremos y repetir hasta acordar. Registrar en GitHub Projects la estimación acordada, responsable, versión y estado: Pendiente, En curso, En revisión o Terminado. El tablero y los puntos siguen pendientes de la sesión conjunta; los valores no representan horas.
+Usar Planning Poker con 1, 2, 3, 5, 8 y 13 puntos: presentar la historia, votar de forma independiente, discutir extremos y repetir hasta acordar. Registrar en GitHub Projects la estimación acordada, responsable, versión y estado: Pendiente, En curso, En revisión o Terminado. El [tablero Gym · Prototipo 1](https://github.com/users/RonaldChavez5/projects/2) contiene HU01–HU10, con responsable y versión en cada tarjeta. Las historias permanecen en curso hasta la revisión e integración. Los puntos siguen pendientes de la sesión conjunta; los valores no representan horas.

@@ -11,7 +11,7 @@
 | Respuesta | Devolver únicamente planes autorizados, con máximo 50 elementos por página. |
 | Medida | Percentil 95 menor o igual a 500 ms y menos del 1 % de respuestas 5xx. |
 
-Estas cifras son objetivos de aceptación; la prueba de carga requiere los adaptadores HTTP y de persistencia. Aplicar paginación con orden estable por identificador e índice por alumno. Evitar consultas repetidas de relación cuando el adaptador pueda resolverlas en lote. El servidor no descarga imágenes ni videos externos durante la consulta.
+Estas cifras son objetivos de aceptación; la prueba de carga queda pendiente de ejecutarse en el entorno especificado. Aplicar paginación con orden estable por identificador e índice por alumno. Evitar consultas repetidas de relación cuando el adaptador pueda resolverlas en lote. El servidor no descarga imágenes ni videos externos durante la consulta.
 
 ## Contratos de integración
 
@@ -36,7 +36,7 @@ Los repositorios de memoria existen solamente en pruebas. No proporcionan persis
 | Recurso inexistente | 404 |
 | Versión anterior o modificación concurrente | 409 |
 
-El adaptador debe transformar errores en `codigo`, `mensaje` y `campos`, sin trazas ni detalles internos. Un error 400 conserva el formulario; un 409 permite recargar la versión vigente antes de editar. Los endpoints exclusivos validan su rol aunque el servicio subyacente admita ambos roles para otras rutas.
+El manejador común transforma errores en `codigo`, `mensaje` y `campos`, sin trazas ni detalles internos. Un error 400 conserva el formulario; un 409 permite recargar la versión vigente antes de editar. Los endpoints exclusivos validan su rol aunque el servicio subyacente admita ambos roles para otras rutas.
 
 ## Decisiones
 
@@ -44,4 +44,8 @@ Java 17 mantiene el dominio y la aplicación independientes del framework. Los p
 
 Los enlaces HTTPS requieren validación de host y ausencia de credenciales. El cliente no inyecta HTML suministrado por usuarios y abre enlaces externos con aislamiento de la ventana. HTTPS no garantiza que el proveedor externo siga disponible.
 
-La autenticación, hash de contraseñas, caducidad de JWT, CORS, secretos y TLS corresponden a la configuración del backend común. Los escenarios de seguridad y disponibilidad, y el segundo patrón GoF, deben consolidarse con ese módulo. La colección Postman y las mediciones de carga se ejecutarán sobre la API integrada.
+La autenticación, hash de contraseñas, caducidad de JWT, CORS, secretos y TLS corresponden a la configuración del backend común. Los escenarios de seguridad y disponibilidad están en `calidad-acceso-rutinas.md`; el patrón Adapter está en `arquitectura.md`. La colección integrada comprueba los flujos funcionales. Las mediciones de carga y recuperación siguen siendo objetivos pendientes de validar en el entorno de despliegue.
+
+## Persistencia integrada
+
+Los adaptadores JDBC guardan agregados completos en JSON y mantienen identificadores, claves foráneas, índice por alumno y versión en columnas relacionales. Cada escritura es una única sentencia SQL. Las pruebas HTTP usan H2 con seguridad real; las pruebas directas de repositorio verifican que una inserción duplicada o una versión obsoleta no sobrescriba el dato vigente. PostgreSQL está soportado por el esquema y el driver, pero esta verificación se ejecutó sobre H2.

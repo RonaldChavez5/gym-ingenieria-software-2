@@ -51,3 +51,19 @@ CREATE TABLE IF NOT EXISTS rutina_ejercicios (
     CONSTRAINT uq_rutina_ejercicio UNIQUE (rutina_id, ejercicio_id)
 );
 CREATE INDEX IF NOT EXISTS idx_rutina_ejercicios_ejercicio ON rutina_ejercicios (ejercicio_id);
+
+CREATE TABLE IF NOT EXISTS planes_alimentacion (
+    id UUID PRIMARY KEY,
+    coach_id UUID NOT NULL REFERENCES usuarios(id),
+    alumno_id UUID NOT NULL REFERENCES usuarios(id),
+    version BIGINT NOT NULL CHECK (version >= 0),
+    datos TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_planes_alumno ON planes_alimentacion (alumno_id, id);
+
+CREATE TABLE IF NOT EXISTS contenido_ejercicios (
+    ejercicio_id UUID PRIMARY KEY REFERENCES ejercicios(id) ON DELETE CASCADE,
+    coach_id UUID NOT NULL REFERENCES usuarios(id),
+    version BIGINT NOT NULL CHECK (version >= 0),
+    datos TEXT NOT NULL
+);
