@@ -2,11 +2,11 @@ openapi: 3.0.3
 info:
   title: Gym · Alimentación y contenido
   version: 0.1.0
-  description: Contrato de los módulos de alimentación y contenido. Adaptadores HTTP
-    pendientes de integración con autenticación, seguimiento y entrenamiento.
+  description: Planes de alimentación y contenido multimedia integrados con JWT, asignaciones
+    vigentes y persistencia JDBC.
 servers:
 - url: http://localhost:8080/api
-  description: Entorno local previsto
+  description: Entorno local
 security:
 - bearerAuth: []
 tags:
@@ -27,13 +27,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Plan'
-        '400': &id001
+        '400':
           $ref: '#/components/responses/Error400'
-        '401': &id002
+        '401':
           $ref: '#/components/responses/Error401'
-        '403': &id003
+        '403':
           $ref: '#/components/responses/Error403'
-        '409': &id007
+        '409':
           $ref: '#/components/responses/Error409'
       parameters:
       - name: alumnoId
@@ -61,9 +61,12 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ListaPlanes'
-        '400': *id001
-        '401': *id002
-        '403': *id003
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
       parameters:
       - name: alumnoId
         in: path
@@ -71,15 +74,13 @@ paths:
         schema:
           type: string
           format: uuid
-      - &id004
-        name: offset
+      - name: offset
         in: query
         schema:
           type: integer
           minimum: 0
           default: 0
-      - &id005
-        name: limite
+      - name: limite
         in: query
         schema:
           type: integer
@@ -100,12 +101,26 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ListaPlanes'
-        '400': *id001
-        '401': *id002
-        '403': *id003
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
       parameters:
-      - *id004
-      - *id005
+      - name: offset
+        in: query
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: limite
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 50
+          default: 20
   /planes/{planId}:
     get:
       operationId: consultarPlan
@@ -121,10 +136,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Plan'
-        '400': *id001
-        '401': *id002
-        '403': *id003
-        '404': &id006
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
           $ref: '#/components/responses/Error404'
       parameters:
       - name: planId
@@ -146,11 +164,16 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Plan'
-        '400': *id001
-        '401': *id002
-        '403': *id003
-        '404': *id006
-        '409': *id007
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '409':
+          $ref: '#/components/responses/Error409'
       parameters:
       - name: planId
         in: path
@@ -173,11 +196,16 @@ paths:
       responses:
         '204':
           description: Recurso eliminado
-        '400': *id001
-        '401': *id002
-        '403': *id003
-        '404': *id006
-        '409': *id007
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '409':
+          $ref: '#/components/responses/Error409'
       parameters:
       - name: planId
         in: path
@@ -207,10 +235,14 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Contenido'
-        '400': *id001
-        '401': *id002
-        '403': *id003
-        '404': *id006
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
       parameters:
       - name: ejercicioId
         in: path
@@ -231,11 +263,16 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Contenido'
-        '400': *id001
-        '401': *id002
-        '403': *id003
-        '404': *id006
-        '409': *id007
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '409':
+          $ref: '#/components/responses/Error409'
       parameters:
       - name: ejercicioId
         in: path
@@ -298,7 +335,7 @@ components:
           maxLength: 80
         hora:
           type: string
-          pattern: ^([01][0-9]|2[0-3]):[0-5][0-9]$
+          pattern: ^([01][0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9](\.[0-9]{1,9})?)?$
           example: 07:00
         porciones:
           type: array
@@ -316,30 +353,30 @@ components:
       - comidas
       - indicaciones
       properties:
-        nombre: &id008
+        nombre:
           type: string
           minLength: 1
           maxLength: 100
-        inicio: &id009
+        inicio:
           type: string
           format: date
-        fin: &id010
+        fin:
           type: string
           format: date
-        comidas: &id011
+        comidas:
           type: array
           minItems: 1
           maxItems: 8
           items:
             $ref: '#/components/schemas/Comida'
-        indicaciones: &id012
+        indicaciones:
           type: string
           maxLength: 2000
       example:
         nombre: Plan semanal
         inicio: '2026-12-01'
         fin: '2026-12-07'
-        comidas: &id013
+        comidas:
         - id: 11111111-1111-4111-8111-111111111111
           nombre: Desayuno
           hora: 07:00
@@ -359,11 +396,25 @@ components:
       - indicaciones
       - version
       properties:
-        nombre: *id008
-        inicio: *id009
-        fin: *id010
-        comidas: *id011
-        indicaciones: *id012
+        nombre:
+          type: string
+          minLength: 1
+          maxLength: 100
+        inicio:
+          type: string
+          format: date
+        fin:
+          type: string
+          format: date
+        comidas:
+          type: array
+          minItems: 1
+          maxItems: 8
+          items:
+            $ref: '#/components/schemas/Comida'
+        indicaciones:
+          type: string
+          maxLength: 2000
         version:
           type: integer
           format: int64
@@ -372,7 +423,14 @@ components:
         nombre: Plan semanal
         inicio: '2026-12-01'
         fin: '2026-12-07'
-        comidas: *id013
+        comidas:
+        - id: 11111111-1111-4111-8111-111111111111
+          nombre: Desayuno
+          hora: 07:00
+          porciones:
+          - alimento: Avena
+            cantidad: 40
+            unidad: GRAMOS
         indicaciones: Indicaciones de ejemplo para la prueba.
         version: 0
     Plan:
@@ -398,11 +456,25 @@ components:
         alumnoId:
           type: string
           format: uuid
-        nombre: *id008
-        inicio: *id009
-        fin: *id010
-        comidas: *id011
-        indicaciones: *id012
+        nombre:
+          type: string
+          minLength: 1
+          maxLength: 100
+        inicio:
+          type: string
+          format: date
+        fin:
+          type: string
+          format: date
+        comidas:
+          type: array
+          minItems: 1
+          maxItems: 8
+          items:
+            $ref: '#/components/schemas/Comida'
+        indicaciones:
+          type: string
+          maxLength: 2000
         version:
           type: integer
           format: int64
@@ -429,7 +501,7 @@ components:
           type: string
           format: uri
           maxLength: 2048
-          pattern: ^https://
+          pattern: ^[hH][tT][tT][pP][sS]://
           description: URL absoluta sin credenciales; validar host y esquema en servidor.
         descripcion:
           type: string
@@ -444,15 +516,15 @@ components:
       - recurso
       - version
       properties:
-        nombre: &id014
+        nombre:
           type: string
           minLength: 1
           maxLength: 100
-        instrucciones: &id015
+        instrucciones:
           type: string
           minLength: 1
           maxLength: 2000
-        recurso: &id016
+        recurso:
           $ref: '#/components/schemas/RecursoMultimedia'
         version:
           type: integer
@@ -484,9 +556,16 @@ components:
         coachId:
           type: string
           format: uuid
-        nombre: *id014
-        instrucciones: *id015
-        recurso: *id016
+        nombre:
+          type: string
+          minLength: 1
+          maxLength: 100
+        instrucciones:
+          type: string
+          minLength: 1
+          maxLength: 2000
+        recurso:
+          $ref: '#/components/schemas/RecursoMultimedia'
         version:
           type: integer
           format: int64
