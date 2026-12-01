@@ -19,6 +19,8 @@
 node_modules/
 dist/
 coverage/
+# Vite
+.vite/
 # Entorno de desarrollo
 .idea/
 .vscode/

@@ -4,23 +4,43 @@ Aplicación para que un coach gestione sus alumnos, asigne rutinas y planes de a
 
 ## Estado
 
-- **Acceso, alumnos y rutinas (integrante 1):** backend Spring Boot con registro, login con JWT de 15 minutos, BCrypt, roles COACH/ALUMNO con 401 y 403 diferenciados, asignación coach–alumno, catálogo de ejercicios y CRUD de rutinas con control optimista de versión. Persistencia JDBC (H2 o PostgreSQL), CORS, errores sin trazas y secretos por variables de entorno. Incluye 66 pruebas de dominio y aplicación, pruebas HTTP con MockMvc, OpenAPI y colección Postman.
+- **Acceso, alumnos y rutinas (integrante 1):** backend Spring Boot con registro, login con JWT de 15 minutos, BCrypt, roles COACH/ALUMNO con 401 y 403 diferenciados, asignación coach–alumno, catálogo de ejercicios y CRUD de rutinas con control optimista de versión. Persistencia JDBC (H2 o PostgreSQL), CORS, errores sin trazas y secretos por variables de entorno. Incluye pruebas JUnit de dominio y aplicación (con fakes y con Mockito), pruebas HTTP reales, OpenAPI y colección Postman.
+- **Cliente web (Prototipo 2):** React + TypeScript con MVVM. Inicio de sesión real con JWT en memoria, cabecera Bearer, navegación por rol, cierre de sesión, manejo de 401 (vuelve al inicio de sesión) y 403 (mensaje de permiso), selección de alumno del coach y estados de cargando, vacío, error y éxito.
 - **Alimentación y contenido (integrante 2):** CRUD de planes y contenido multimedia con controladores REST, validación, permisos JWT, repositorios JDBC y control atómico de versiones. Incluye 32 comprobaciones de dominio y aplicación y pruebas de integración HTTP con H2.
 
-## Ejecución
+## Ejecución en local
 
-Requiere JDK 17 o superior y Maven 3.9.
+Requiere JDK 17 o superior, Maven 3.9 y Node.js 20 o superior.
 
 ```sh
 git clone https://github.com/RonaldChavez5/gym-ingenieria-software-2.git
-cd gym-ingenieria-software-2/backend
+cd gym-ingenieria-software-2
+
+# 1. Backend (terminal 1)
+cd backend
 cp .env.example .env          # cambiar valores; JWT_SECRET con: openssl rand -base64 48
-mvn spring-boot:run
+mvn spring-boot:run           # http://localhost:8080
+
+# 2. Cliente web (terminal 2)
+cd frontend
+npm ci
+cp .env.example .env.local    # VITE_API_URL=http://localhost:8080/api
+npm run dev                   # http://localhost:5173
 ```
 
+Con los valores de `backend/.env.example` se crean al arrancar un coach (`COACH_*`) y un alumno asignado a él (`DEMO_ALUMNO_*`). Inicie sesión en el cliente con cualquiera de las dos cuentas.
+
 - API: <http://localhost:8080/api> · Swagger UI: <http://localhost:8080/swagger-ui.html> · Salud: <http://localhost:8080/actuator/health>
-- Pruebas: `mvn test` (completas) o `sh backend/probar.sh` (dominio y aplicación, sin Maven).
-- Variables de entorno y detalles: [backend](backend/README.md). Colección Postman: [api](api/README.md).
+- Variables de entorno: [backend](backend/README.md#variables-de-entorno) y [cliente](frontend/README.md#ejecutar-en-local). Colección Postman: [api](api/README.md).
+
+## Pruebas y cobertura
+
+| Parte | Todas las pruebas | Cobertura |
+|---|---|---|
+| Backend | `cd backend && mvn test` | `cd backend && mvn verify` → `backend/target/site/jacoco/index.html` (falla si dominio o aplicación bajan del 70 %) |
+| Cliente | `cd frontend && npm ci && npm test` | — |
+
+Ninguna prueba necesita preparar datos a mano ni tener el backend en marcha. Detalle por tipo: [backend](backend/README.md#pruebas) y [cliente](frontend/README.md#pruebas).
 
 ## Documentación
 
@@ -35,7 +55,8 @@ mvn spring-boot:run
 | Seguridad y disponibilidad | [Calidad de acceso y rutinas](docs/calidad-acceso-rutinas.md) |
 | Rendimiento e integración | [Calidad](docs/calidad-alimentacion.md) |
 | Navegación y estados | [Experiencia de usuario](docs/experiencia-usuario.md) |
-| Diseño web y móvil | [Wireframes](frontend/README.md) |
+| Cliente web: ejecución, pruebas, arquitectura y wireframes | [Cliente](frontend/README.md) |
+| Prototipo 2 · acceso: pruebas, trazabilidad HU02, cobertura y breakpoints | [Acceso en el Prototipo 2](docs/prototipo2-acceso.md) |
 | Contrato consolidado de la API (24 operaciones) | [openapi.yaml](api/openapi.yaml) |
 | Contratos por módulo (referencia) | [Acceso y rutinas](api/openapi-acceso-rutinas.yaml) · [Alimentación](api/openapi-alimentacion.yaml) |
 | Pruebas Postman | [Colección](api/postman/gym.postman_collection.json) |

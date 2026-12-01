@@ -1,0 +1,11 @@
+{
+  "name": "Gym",
+  "short_name": "Gym",
+  "description": "Rutinas y planes de alimentación de tu coach",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1f1f1f",
+  "lang": "es",
+  "icons": [{ "src": "/icono.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

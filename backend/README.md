@@ -35,6 +35,7 @@ Sin `DB_URL` se usa H2 en memoria: los datos se pierden al reiniciar y la cuenta
 | `JWT_DURACION` | No | `PT15M` | Vida del access token (máximo `PT1H`). |
 | `CORS_ORIGINS` | No | `http://localhost:5173` | Orígenes permitidos, separados por comas. |
 | `COACH_EMAIL`, `COACH_PASSWORD`, `COACH_NOMBRE` | Para la demo | `coach@gym.local` | Cuenta de coach controlada. |
+| `DEMO_ALUMNO_EMAIL`, `DEMO_ALUMNO_PASSWORD`, `DEMO_ALUMNO_NOMBRE` | No | `alumno@gym.local` | Si se definen, `SemillaDemo` crea ese alumno y lo asigna al coach al arrancar (idempotente). Así el cliente tiene a quién seleccionar sin pasos manuales. |
 | `DB_URL`, `DB_USER`, `DB_PASSWORD` | No | `jdbc:postgresql://localhost:5432/gym` | PostgreSQL; si faltan se usa H2. |
 | `SPRING_PROFILES_ACTIVE=https`, `SSL_KEYSTORE`, `SSL_KEYSTORE_PASSWORD` | No | `file:/ruta/gym.p12` | TLS directo en el puerto 8443. |
 
@@ -44,20 +45,26 @@ Sin `DB_URL` se usa H2 en memoria: los datos se pierden al reiniciar y la cuenta
 
 ```sh
 cd backend
-mvn test
+mvn test      # todas las pruebas + reporte de cobertura en target/site/jacoco/index.html
+mvn verify    # lo mismo y además falla si dominio o aplicación bajan del 70 % de líneas
 ```
 
-- `ApiAccesoRutinasTest`: pruebas HTTP de extremo a extremo con la seguridad real (registro, login, 400, 401, 403, 404, 409, CRUD de rutinas, CORS, health check).
-- `ApiAlimentacionTest`: JWT real, CRUD de planes, contenido, errores 400/401/403/404/409, paginación, revocación y comparación atómica de versión en JDBC.
-- `ModulosSinFrameworkTest`: ejecuta las suites sin dependencias de ambos módulos.
+| Tipo | Clases | Qué cubren |
+|---|---|---|
+| Unitarias de dominio | `dominio/RutinaTest`, `dominio/UsuarioTest`, `dominio/AsignacionYEjercicioTest` | Invariantes de Rutina y Prescripción con casos límite (20 y 21 ejercicios, series 1/10/0/11…), correo normalizado, reglas de clave (72 bytes con caracteres multibyte), hash oculto en `toString`. |
+| Casos de uso con fakes | `aplicacion/ServicioAutenticacionTest`, `aplicacion/ServicioAlumnosYEjerciciosTest`, `aplicacion/ServicioRutinasTest` | Registro, login con hash señuelo, asignación coach–alumno, catálogo y CRUD de rutinas con permisos y versión, usando `MemoriaAccesoRutinas` (fake que cumple el mismo contrato que JDBC). |
+| Casos de uso con mocks | `aplicacion/CasosDeUsoConMocksTest` | Mockito: verifica interacciones, por ejemplo que no se guarda una rutina si un ejercicio es de otro coach, que no se intenta el `UPDATE` con versión obsoleta y que no se emite token con clave incorrecta. |
+| Integración HTTP real | `ApiSeguridadHttpTest` | Levanta la aplicación en un puerto aleatorio y hace peticiones HTTP reales: login 200, perfil 200, 401 sin token, alterado y vencido, 403 por rol. |
+| Integración de flujo | `ApiAccesoRutinasTest`, `ApiAlimentacionTest` | Recorridos completos con MockMvc, seguridad real y H2. |
+| Suite de alimentación | `ModulosSinFrameworkTest` | Ejecuta `ModuloTest` (alimentación y contenido) desde Maven. |
 
-Pruebas rápidas sin Maven (solo dominio y aplicación):
+Ninguna prueba depende de datos manuales: cada una crea lo que necesita y el coach lo siembra `SemillaCoach` con propiedades de prueba.
+
+Prueba rápida sin Maven de la suite de alimentación y contenido:
 
 ```sh
 sh backend/probar.sh
 ```
-
-Sale `32 pruebas aprobadas` (alimentación y contenido) y `66 pruebas aprobadas (acceso y rutinas)`.
 
 La colección Postman está en [`api/postman`](../api/postman). Con el backend en marcha, impórtela, ajuste `coachCorreo` y `coachClave` a sus variables `COACH_*` y ejecute el Collection Runner en orden.
 
