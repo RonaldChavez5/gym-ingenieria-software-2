@@ -58,4 +58,15 @@ Cómo provocar el 401 en vivo con la interfaz: con la sesión abierta en el clie
 
 En cada parada: revisar la vista de variables, la pila de llamadas (*call stack*) y usar *step over* / *step into*. Anotar en la tabla el valor observado y tomar captura para el PDF.
 
-**Hallazgo.** Se documenta lo que realmente aparezca al depurar, con su corrección, commit y una prueba de regresión. Puntos a vigilar en esta parte: que `expiraEn` llegue en segundos y se convierta a milisegundos (breakpoint 4); que la petición previa de CORS (`OPTIONS`) no se confunda con la petición real; y que un 401 del login (sin token) no cierre una sesión que no existe.
+## Hallazgo · nombres con tilde corruptos («Ana PÃ©rez»)
+
+| | |
+|---|---|
+| **Síntoma** | Al iniciar sesión como coach, «Mis alumnos» mostraba «Ana PÃ©rez» y la barra superior «Coach de demostraciÃ³n». Los textos propios del cliente («sesión», «alimentación») se veían bien, así que el error venía del backend. |
+| **Cómo se explicó con el depurador** | Breakpoint en el constructor de `SemillaDemo`: la variable `nombreAlumno` ya llegaba como `"Ana PÃ©rez"`, antes de tocar la base de datos o el JSON. Por lo tanto, el problema estaba en la lectura de la configuración, no en la API ni en el cliente. |
+| **Causa** | `spring.config.import=optional:file:.env[.properties]` hace que Spring Boot lea `backend/.env` con su cargador de `.properties`, que decodifica en ISO-8859-1. Los bytes UTF-8 de «é» (`C3 A9`) se interpretan como dos caracteres: «Ã©». Lo mismo ocurría con los valores por defecto con tilde de `application.properties`. |
+| **Corrección** | `CargadorEnvUtf8`, un `PropertySourceLoader` registrado en `META-INF/spring.factories` que lee `.env` en UTF-8, importado como `.env[.env]`. Como se carga en la misma fase que `application.properties`, variables como `SPRING_PROFILES_ACTIVE` siguen funcionando. Además, los valores por defecto de `application.properties` usan escapes (`demostraci\u00f3n`). |
+| **Prueba de regresión** | `CargadorEnvUtf8Test.cargar_envEnUtf8_conservaTildesYEnies`: un `.env` en UTF-8 con «Ana Pérez Muñoz» se lee sin alterar. |
+| **Commit** | `fix(backend): lee backend/.env como UTF-8` `d523200` |
+
+Otros puntos a vigilar al depurar esta parte: que `expiraEn` llegue en segundos y se convierta a milisegundos (breakpoint 4); que la petición previa de CORS (`OPTIONS`) no se confunda con la petición real; y que un 401 del login (sin token) no cierre una sesión que no existe.
