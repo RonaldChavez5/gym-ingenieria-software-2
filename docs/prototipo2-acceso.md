@@ -40,6 +40,8 @@ Medición preliminar solo con las pruebas unitarias y de casos de uso (sin las d
 
 **Parte menos cubierta.** En dominio y aplicación solo quedan tres líneas sin cubrir por las pruebas unitarias, todas de alimentación y contenido: `ServicioAlimentacion.java:57` (el coach lista los planes de un alumno) y `ServicioContenido.java:41-42` (el coach consulta el contenido de un ejercicio propio). `ModuloTest` prueba esas operaciones desde el rol de alumno, pero no desde el de coach; faltaría un caso unitario por cada una (módulo de alimentación). En todo el backend, lo menos cubierto por pruebas unitarias es `infraestructura` (controladores, JDBC y configuración): la guía no lo exige, y lo ejercitan las pruebas de integración HTTP. Faltaría una prueba de `SemillaDemo` con las variables `DEMO_ALUMNO_*` definidas.
 
+![Reporte de cobertura de JaCoCo](evidencias/cobertura-jacoco.png)
+
 ## Breakpoints · login y acceso rechazado
 
 Ejecutar el backend en modo debug desde IntelliJ (`GymApplication`, *Debug*) y el cliente con `npm run dev`, depurando en Chrome DevTools → *Sources* (los archivos aparecen como `src/...` gracias a los source maps de Vite). Las líneas corresponden al commit de esta rama.
