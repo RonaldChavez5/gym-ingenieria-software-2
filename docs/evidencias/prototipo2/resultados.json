@@ -1,0 +1,43 @@
+{
+  "backend": {
+    "comando": "mvn verify",
+    "pruebas": 119,
+    "fallos": 0,
+    "errores": 0,
+    "omitidas": 0
+  },
+  "cliente": {
+    "comandos": [
+      "npm test",
+      "npm run build"
+    ],
+    "pruebas": 28,
+    "fallos": 0
+  },
+  "navegador": {
+    "resultado": "Correcto",
+    "casos": [
+      "login coach",
+      "lista vacía",
+      "crear 201",
+      "detalle",
+      "conflicto real 409 conserva entradas",
+      "recargar y editar versión vigente",
+      "403 sin asignación",
+      "alumno consulta sin editar",
+      "móvil 390px sin desbordamiento",
+      "401 real con token alterado vuelve al login"
+    ],
+    "breakpoints": 5
+  },
+  "cobertura": {
+    "co/edu/unal/gym/aplicacion": {
+      "cubiertas": 224,
+      "total": 226
+    },
+    "co/edu/unal/gym/dominio": {
+      "cubiertas": 149,
+      "total": 149
+    }
+  }
+}

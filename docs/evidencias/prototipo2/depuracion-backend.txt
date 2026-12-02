@@ -1,0 +1,69 @@
+DEPURADOR CONECTADO
+BREAKPOINT co.edu.unal.gym.infraestructura.web.AutenticacionControlador:56
+  pila: co.edu.unal.gym.infraestructura.web.AutenticacionControlador:56
+  pila: jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(java.lang.reflect.Method, java.lang.Object, java.lang.Object[])+-1
+  pila: jdk.internal.reflect.NativeMethodAccessorImpl:77
+BREAKPOINT co.edu.unal.gym.aplicacion.ServicioAutenticacion:81
+  usuario=java.util.Optional{}
+  valida=true
+  pila: co.edu.unal.gym.aplicacion.ServicioAutenticacion:81
+  pila: co.edu.unal.gym.infraestructura.web.AutenticacionControlador:56
+  pila: jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(java.lang.reflect.Method, java.lang.Object, java.lang.Object[])+-1
+BREAKPOINT co.edu.unal.gym.infraestructura.web.AutenticacionControlador:58
+  segundos=899
+  pila: co.edu.unal.gym.infraestructura.web.AutenticacionControlador:58
+  pila: jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(java.lang.reflect.Method, java.lang.Object, java.lang.Object[])+-1
+  pila: jdk.internal.reflect.NativeMethodAccessorImpl:77
+BREAKPOINT co.edu.unal.gym.infraestructura.web.AlimentacionControlador:75
+  identidad=co.edu.unal.gym.aplicacion.Acceso$Identidad{usuarioId=java.util.UUID{}, rol=co.edu.unal.gym.aplicacion.Acceso$Rol{name=COACH}}
+  alumnoId=java.util.UUID{}
+  datos=co.edu.unal.gym.infraestructura.web.AlimentacionControlador$DatosPlan{nombre=Plan semanal, inicio=java.time.LocalDate{year=2026, month=12, day=1}, fin=java.time.LocalDate{year=2026, month=12, day=7}}
+  pila: co.edu.unal.gym.infraestructura.web.AlimentacionControlador:75
+  pila: jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(java.lang.reflect.Method, java.lang.Object, java.lang.Object[])+-1
+  pila: jdk.internal.reflect.NativeMethodAccessorImpl:77
+BREAKPOINT co.edu.unal.gym.aplicacion.ServicioAlimentacion:33
+  identidad=co.edu.unal.gym.aplicacion.Acceso$Identidad{usuarioId=java.util.UUID{}, rol=co.edu.unal.gym.aplicacion.Acceso$Rol{name=COACH}}
+  alumnoId=java.util.UUID{}
+  datos=co.edu.unal.gym.aplicacion.ServicioAlimentacion$Datos{nombre=Plan semanal, inicio=java.time.LocalDate{year=2026, month=12, day=1}, fin=java.time.LocalDate{year=2026, month=12, day=7}}
+  pila: co.edu.unal.gym.aplicacion.ServicioAlimentacion:33
+  pila: co.edu.unal.gym.infraestructura.web.AlimentacionControlador:75
+  pila: jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(java.lang.reflect.Method, java.lang.Object, java.lang.Object[])+-1
+STEP INTO co.edu.unal.gym.aplicacion.Acceso:26
+  identidad=co.edu.unal.gym.aplicacion.Acceso$Identidad{usuarioId=java.util.UUID{}, rol=co.edu.unal.gym.aplicacion.Acceso$Rol{name=COACH}}
+  pila: co.edu.unal.gym.aplicacion.Acceso:26
+  pila: co.edu.unal.gym.aplicacion.ServicioAlimentacion:33
+  pila: co.edu.unal.gym.infraestructura.web.AlimentacionControlador:75
+STEP OVER co.edu.unal.gym.aplicacion.Acceso:27
+  identidad=co.edu.unal.gym.aplicacion.Acceso$Identidad{usuarioId=java.util.UUID{}, rol=co.edu.unal.gym.aplicacion.Acceso$Rol{name=COACH}}
+  pila: co.edu.unal.gym.aplicacion.Acceso:27
+  pila: co.edu.unal.gym.aplicacion.ServicioAlimentacion:33
+  pila: co.edu.unal.gym.infraestructura.web.AlimentacionControlador:75
+BREAKPOINT co.edu.unal.gym.aplicacion.ServicioAlimentacion:36
+  identidad=co.edu.unal.gym.aplicacion.Acceso$Identidad{usuarioId=java.util.UUID{}, rol=co.edu.unal.gym.aplicacion.Acceso$Rol{name=COACH}}
+  alumnoId=java.util.UUID{}
+  datos=co.edu.unal.gym.aplicacion.ServicioAlimentacion$Datos{nombre=Plan semanal, inicio=java.time.LocalDate{year=2026, month=12, day=1}, fin=java.time.LocalDate{year=2026, month=12, day=7}}
+  coach=co.edu.unal.gym.aplicacion.Acceso$Identidad{usuarioId=java.util.UUID{}, rol=co.edu.unal.gym.aplicacion.Acceso$Rol{name=COACH}}
+  plan=co.edu.unal.gym.dominio.PlanAlimentacion{coachId=java.util.UUID{}, alumnoId=java.util.UUID{}, nombre=Plan semanal, inicio=java.time.LocalDate{year=2026, month=12, day=1}, fin=java.time.LocalDate{year=2026, month=12, day=7}, version=0}
+  pila: co.edu.unal.gym.aplicacion.ServicioAlimentacion:36
+  pila: co.edu.unal.gym.infraestructura.web.AlimentacionControlador:75
+  pila: jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(java.lang.reflect.Method, java.lang.Object, java.lang.Object[])+-1
+LOGPOINT co.edu.unal.gym.infraestructura.persistencia.PlanesJdbc:40
+  plan=co.edu.unal.gym.dominio.PlanAlimentacion{coachId=java.util.UUID{}, alumnoId=java.util.UUID{}, nombre=Plan semanal, inicio=java.time.LocalDate{year=2026, month=12, day=1}, fin=java.time.LocalDate{year=2026, month=12, day=7}, version=0}
+  pila: co.edu.unal.gym.infraestructura.persistencia.PlanesJdbc:40
+  pila: jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(java.lang.reflect.Method, java.lang.Object, java.lang.Object[])+-1
+  pila: jdk.internal.reflect.NativeMethodAccessorImpl:77
+  pila: co.edu.unal.gym.infraestructura.persistencia.PlanesJdbc$$SpringCGLIB$$0.insertar(co.edu.unal.gym.dominio.PlanAlimentacion)+36
+  pila: co.edu.unal.gym.aplicacion.ServicioAlimentacion:36
+  pila: co.edu.unal.gym.infraestructura.web.AlimentacionControlador:75
+BREAKPOINT co.edu.unal.gym.infraestructura.web.AlimentacionControlador:76
+  identidad=co.edu.unal.gym.aplicacion.Acceso$Identidad{usuarioId=java.util.UUID{}, rol=co.edu.unal.gym.aplicacion.Acceso$Rol{name=COACH}}
+  alumnoId=java.util.UUID{}
+  datos=co.edu.unal.gym.infraestructura.web.AlimentacionControlador$DatosPlan{nombre=Plan semanal, inicio=java.time.LocalDate{year=2026, month=12, day=1}, fin=java.time.LocalDate{year=2026, month=12, day=7}}
+  plan=co.edu.unal.gym.dominio.PlanAlimentacion{coachId=java.util.UUID{}, alumnoId=java.util.UUID{}, nombre=Plan semanal, inicio=java.time.LocalDate{year=2026, month=12, day=1}, fin=java.time.LocalDate{year=2026, month=12, day=7}, version=0}
+  pila: co.edu.unal.gym.infraestructura.web.AlimentacionControlador:76
+  pila: jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(java.lang.reflect.Method, java.lang.Object, java.lang.Object[])+-1
+  pila: jdk.internal.reflect.NativeMethodAccessorImpl:77
+BREAKPOINT co.edu.unal.gym.infraestructura.seguridad.RespuestasSeguridad:32
+  pila: co.edu.unal.gym.infraestructura.seguridad.RespuestasSeguridad:32
+  pila: org.springframework.security.oauth2.server.resource.web.authentication.BearerTokenAuthenticationFilter:84
+  pila: org.springframework.security.oauth2.server.resource.web.authentication.BearerTokenAuthenticationFilter$$Lambda$1091/0x00007f20f45f33d0.commence(jakarta.servlet.http.HttpServletRequest, jakarta.servlet.http.HttpServletResponse, org.springframework.security.core.AuthenticationException)+7

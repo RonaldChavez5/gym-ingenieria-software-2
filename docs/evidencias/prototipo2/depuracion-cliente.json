@@ -1,0 +1,104 @@
+[
+  {
+    "punto": "LoginViewModel.iniciarSesion",
+    "observado": "{\"correo\":\"coach@gym.local\",\"estado\":\"enviando\"}",
+    "pila": [
+      {
+        "funcion": "iniciarSesion",
+        "linea": 20
+      },
+      {
+        "funcion": "enviar",
+        "linea": 30
+      },
+      {
+        "funcion": "executeDispatch",
+        "linea": 14738
+      },
+      {
+        "funcion": "runWithFiberInDEV",
+        "linea": 1131
+      },
+      {
+        "funcion": "processDispatchQueue",
+        "linea": 14774
+      }
+    ]
+  },
+  {
+    "punto": "SesionAlmacen.iniciar",
+    "observado": "{\"rol\":\"COACH\",\"tipo\":\"Bearer\",\"expiraEn\":899}",
+    "pila": [
+      {
+        "funcion": "iniciar",
+        "linea": 10
+      },
+      {
+        "funcion": "iniciarSesion",
+        "linea": 21
+      }
+    ]
+  },
+  {
+    "punto": "EditorPlanViewModel.guardar",
+    "observado": "{\"nombre\":\"Plan semanal\",\"inicio\":\"2026-12-01\",\"fin\":\"2026-12-07\",\"enviando\":true}",
+    "pila": [
+      {
+        "funcion": "guardar",
+        "linea": 56
+      },
+      {
+        "funcion": "onSubmit",
+        "linea": 457
+      },
+      {
+        "funcion": "executeDispatch",
+        "linea": 14738
+      },
+      {
+        "funcion": "runWithFiberInDEV",
+        "linea": 1131
+      },
+      {
+        "funcion": "processDispatchQueue",
+        "linea": 14774
+      }
+    ]
+  },
+  {
+    "punto": "RepositorioAlimentacion.crear",
+    "observado": "{\"nombre\":\"Plan semanal\",\"comidas\":1}",
+    "pila": [
+      {
+        "funcion": "crear",
+        "linea": 14
+      },
+      {
+        "funcion": "guardar",
+        "linea": 65
+      },
+      {
+        "funcion": "onSubmit",
+        "linea": 457
+      },
+      {
+        "funcion": "executeDispatch",
+        "linea": 14738
+      },
+      {
+        "funcion": "runWithFiberInDEV",
+        "linea": 1131
+      }
+    ]
+  },
+  {
+    "punto": "ClienteHttp.401 condicional",
+    "observado": "{\"estado\":401,\"tokenPresente\":true}",
+    "pila": [
+      {
+        "funcion": "solicitar",
+        "linea": 42
+      }
+    ]
+  }
+]

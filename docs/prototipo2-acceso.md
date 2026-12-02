@@ -69,6 +69,7 @@ En cada parada: revisar la vista de variables, la pila de llamadas (*call stack*
 | **Causa** | `spring.config.import=optional:file:.env[.properties]` hace que Spring Boot lea `backend/.env` con su cargador de `.properties`, que decodifica en ISO-8859-1. Los bytes UTF-8 de «é» (`C3 A9`) se interpretan como dos caracteres: «Ã©». Lo mismo ocurría con los valores por defecto con tilde de `application.properties`. |
 | **Corrección** | `CargadorEnvUtf8`, un `PropertySourceLoader` registrado en `META-INF/spring.factories` que lee `.env` en UTF-8, importado como `.env[.env]`. Como se carga en la misma fase que `application.properties`, variables como `SPRING_PROFILES_ACTIVE` siguen funcionando. Además, los valores por defecto de `application.properties` usan escapes (`demostraci\u00f3n`). |
 | **Prueba de regresión** | `CargadorEnvUtf8Test.cargar_envEnUtf8_conservaTildesYEnies`: un `.env` en UTF-8 con «Ana Pérez Muñoz» se lee sin alterar. |
-| **Commit** | `fix(backend): lee backend/.env como UTF-8` `d523200` |
+| **Commit** | `fix(backend): lee backend/.env como UTF-8` [`22ad5fa`](https://github.com/RonaldChavez5/gym-ingenieria-software-2/commit/22ad5faa659193327198371912adc0dfb8cb8529) |
 
 Otros puntos a vigilar al depurar esta parte: que `expiraEn` llegue en segundos y se convierta a milisegundos (breakpoint 4); que la petición previa de CORS (`OPTIONS`) no se confunda con la petición real; y que un 401 del login (sin token) no cierre una sesión que no existe.
+
