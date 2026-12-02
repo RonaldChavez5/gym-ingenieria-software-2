@@ -1,21 +1,17 @@
 import { createContext, useContext, type ReactNode } from 'react';
+import { RepositorioAlimentacion } from './alimentacion/RepositorioAlimentacion';
 import { RepositorioAlumnos } from './alumnos/RepositorioAlumnos';
 import { ClienteHttp } from './compartido/http/ClienteHttp';
 import type { Configuracion } from './config';
 import { RepositorioAutenticacion } from './sesion/RepositorioAutenticacion';
 import { SesionAlmacen } from './sesion/SesionAlmacen';
 
-/**
- * Raíz de composición: el único lugar donde se crean las implementaciones concretas.
- * Las vistas piden lo que necesitan con useDependencias; así las pruebas pueden armar
- * las mismas piezas con un servidor HTTP falso (MSW) sin tocar las vistas.
- * Para alimentación: agregar aquí el RepositorioAlimentacion sobre el mismo ClienteHttp.
- */
 export interface Dependencias {
   sesion: SesionAlmacen;
   http: ClienteHttp;
   autenticacion: RepositorioAutenticacion;
   alumnos: RepositorioAlumnos;
+  alimentacion: RepositorioAlimentacion;
 }
 
 export function crearDependencias(configuracion: Configuracion, sesion = new SesionAlmacen()): Dependencias {
@@ -25,6 +21,7 @@ export function crearDependencias(configuracion: Configuracion, sesion = new Ses
     http,
     autenticacion: new RepositorioAutenticacion(http),
     alumnos: new RepositorioAlumnos(http),
+    alimentacion: new RepositorioAlimentacion(http),
   };
 }
 
@@ -39,3 +36,4 @@ export function useDependencias(): Dependencias {
   if (!dependencias) throw new Error('useDependencias debe usarse dentro de ProveedorDependencias');
   return dependencias;
 }
+

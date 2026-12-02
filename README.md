@@ -5,12 +5,12 @@ Aplicación para que un coach gestione sus alumnos, asigne rutinas y planes de a
 ## Estado
 
 - **Acceso, alumnos y rutinas (integrante 1):** backend Spring Boot con registro, login con JWT de 15 minutos, BCrypt, roles COACH/ALUMNO con 401 y 403 diferenciados, asignación coach–alumno, catálogo de ejercicios y CRUD de rutinas con control optimista de versión. Persistencia JDBC (H2 o PostgreSQL), CORS, errores sin trazas y secretos por variables de entorno. Incluye pruebas JUnit de dominio y aplicación (con fakes y con Mockito), pruebas HTTP reales, OpenAPI y colección Postman.
-- **Cliente web (Prototipo 2):** React + TypeScript con MVVM. Inicio de sesión real con JWT en memoria, cabecera Bearer, navegación por rol, cierre de sesión, manejo de 401 (vuelve al inicio de sesión) y 403 (mensaje de permiso), selección de alumno del coach y estados de cargando, vacío, error y éxito.
+- **Cliente web (Prototipo 2):** React + TypeScript con MVVM. Inicio de sesión real con JWT en memoria, cabecera Bearer, navegación por rol, cierre de sesión, manejo de 401 (vuelve al inicio de sesión) y 403 (mensaje de permiso), selección de alumno del coach, listado, detalle, creación y edición de planes, consulta del alumno y estados de cargando, vacío, error y éxito. Los conflictos 409 conservan la edición y permiten recargar la versión vigente.
 - **Alimentación y contenido (integrante 2):** CRUD de planes y contenido multimedia con controladores REST, validación, permisos JWT, repositorios JDBC y control atómico de versiones. Incluye 32 comprobaciones de dominio y aplicación y pruebas de integración HTTP con H2.
 
 ## Ejecución en local
 
-Requiere JDK 17 o superior, Maven 3.9 y Node.js 20 o superior.
+Requiere JDK 17 o superior, Maven 3.9 y Node.js 22.12 o superior.
 
 ```sh
 git clone https://github.com/RonaldChavez5/gym-ingenieria-software-2.git
@@ -57,6 +57,8 @@ Ninguna prueba necesita preparar datos a mano ni tener el backend en marcha. Det
 | Navegación y estados | [Experiencia de usuario](docs/experiencia-usuario.md) |
 | Cliente web: ejecución, pruebas, arquitectura y wireframes | [Cliente](frontend/README.md) |
 | Prototipo 2 · acceso: pruebas, trazabilidad HU02, cobertura y breakpoints | [Acceso en el Prototipo 2](docs/prototipo2-acceso.md) |
+| Prototipo 2 · alimentación: pruebas, trazabilidad y depuración | [Alimentación en el Prototipo 2](docs/prototipo2-alimentacion.md) |
+| Prototipo 2 · documento técnico consolidado | [Informe](docs/prototipo2.pdf) |
 | Contrato consolidado de la API (24 operaciones) | [openapi.yaml](api/openapi.yaml) |
 | Contratos por módulo (referencia) | [Acceso y rutinas](api/openapi-acceso-rutinas.yaml) · [Alimentación](api/openapi-alimentacion.yaml) |
 | Pruebas Postman | [Colección](api/postman/gym.postman_collection.json) |
@@ -76,4 +78,9 @@ Seguir la [guía de contribución](CONTRIBUTING.md). Trabajar en ramas y revisar
 
 La API integrada está documentada en [openapi.yaml](api/openapi.yaml), con 24 operaciones. La [colección Postman](api/postman/gym.postman_collection.json) contiene 67 peticiones. El [documento consolidado](docs/documento-final.pdf) reúne requisitos, UX, arquitectura, dominio, API, pruebas y riesgos.
 
-El [tablero GitHub Projects](https://github.com/users/RonaldChavez5/projects/2) contiene las diez historias con responsable y versión. Los módulos están integrados en `main` mediante pull requests revisados. El cliente funcional corresponde al Prototipo 2; este prototipo entrega sus wireframes.
+El [tablero GitHub Projects](https://github.com/users/RonaldChavez5/projects/2) contiene las diez historias con responsable y versión. Los módulos están integrados en `main` mediante pull requests revisados. El documento anterior corresponde al Prototipo 1. El Prototipo 2 incorpora el cliente funcional y su [informe técnico](docs/prototipo2.pdf).
+
+
+## Cierre del Prototipo 2
+
+El flujo funcional y sus pruebas están disponibles en la rama `feature/prototipo2-alimentacion`. La revisión cruzada, el video con la intervención de ambos integrantes y la etiqueta final `v0.2.0` completan la entrega conjunta. El recorrido del video y las evidencias técnicas están en [alimentación](docs/prototipo2-alimentacion.md).

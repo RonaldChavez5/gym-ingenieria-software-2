@@ -76,4 +76,5 @@ Cada agregado se guarda como JSON en una columna TEXT, junto con identificadores
 
 El contenido guarda una URL HTTPS y su descripción. No almacena archivos ni descarga recursos externos. La versión -1 crea contenido; las versiones no negativas lo actualizan. La relación vigente y la presencia del ejercicio en una rutina se verifican en cada consulta del alumno.
 
-En entornos que impiden la conexión dinámica de agentes Java, ejecutar Maven con `-DargLine=-javaagent:/ruta/mockito-core-5.17.0.jar`; el archivo corresponde a la dependencia de pruebas descargada por Maven. No hace falta cambiar el código ni desactivar pruebas.
+En entornos que impiden la conexión dinámica de agentes Java, ejecutar `JAVA_TOOL_OPTIONS="-javaagent:/ruta/mockito-core-5.17.0.jar" mvn verify`; el archivo corresponde a la dependencia de pruebas descargada por Maven. Esta variable conserva el agente de JaCoCo configurado por Maven. No hace falta cambiar el código ni desactivar pruebas.
+

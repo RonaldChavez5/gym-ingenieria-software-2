@@ -91,3 +91,15 @@ code { font-size: 0.85em; }
   .usuario span:first-child { display: none; }
   .contenido { padding: 1rem; }
 }
+
+
+.formulario-plan { width: 100%; margin-top: 1rem; }
+.formulario-plan fieldset { min-width: 0; border: 1px solid var(--borde); border-radius: 8px; padding: 1rem; display: grid; gap: 1rem; }
+.formulario-plan select, .formulario-plan textarea { min-height: 44px; width: 100%; padding: .5rem; font: inherit; border: 1px solid var(--borde); border-radius: 8px; }
+.formulario-plan input { width: 100%; min-width: 0; }
+.columnas-plan { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.porcion-plan { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: .5rem; align-items: end; border-bottom: 1px solid var(--borde); padding-bottom: 1rem; }
+.acciones { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; margin: 1rem 0; }
+.detalle-plan { margin-top: 1rem; }
+.texto-plan { white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 600px) { .columnas-plan, .porcion-plan { grid-template-columns: 1fr; } }
