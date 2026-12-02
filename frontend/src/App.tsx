@@ -1,5 +1,5 @@
 import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router';
-import { PantallaMiAlimentacion, PantallaPlanesAlumno } from './alimentacion/PantallasPendientes';
+import { PantallaMiAlimentacion, PantallaPlanesAlumno } from './alimentacion/PantallasAlimentacion';
 import { PantallaAlumnos } from './alumnos/PantallaAlumnos';
 import { ProveedorDependencias, type Dependencias } from './dependencias';
 import { PantallaLogin } from './sesion/PantallaLogin';
@@ -33,3 +33,4 @@ function NoEncontrada() {
     </main>
   );
 }
+

@@ -1,10 +1,10 @@
 # Cliente web
 
-Cliente web adaptable (PWA) del proyecto Gym, en React 19 con TypeScript y Vite. Se conecta al backend real con JWT y separa vista, lógica de presentación (ViewModel), repositorios y cliente HTTP (MVVM).
+Cliente web adaptable del proyecto Gym, en React 19 con TypeScript y Vite. Se conecta al backend real con JWT y separa vista, lógica de presentación (ViewModel), repositorios y cliente HTTP (MVVM).
 
 ## Ejecutar en local
 
-Requiere Node.js 20 o superior y el backend en marcha (ver [backend](../backend/README.md)).
+Requiere Node.js 22.12 o superior y el backend en marcha (ver [backend](../backend/README.md)).
 
 ```sh
 cd frontend
@@ -60,14 +60,19 @@ Reglas:
 - **El token vive solo en memoria** (`SesionAlmacen`). No se guarda en `localStorage` ni en cookies legibles desde JavaScript. Al recargar la página hay que iniciar sesión de nuevo; es una decisión consciente.
 - **401:** `ClienteHttp` cierra la sesión con motivo «expirada» y `RutaProtegida` lleva a «Iniciar sesión», que muestra «Su sesión expiró». **403:** `EstadoPantalla` muestra «Acceso no autorizado»; una ruta de otro rol muestra el mismo mensaje sin llamar al backend.
 
-### Cómo agregar una pantalla (alimentación)
+### Alimentación
 
-1. **Repositorio** en `src/alimentacion/RepositorioAlimentacion.ts`, con las interfaces de `openapi.yaml` y métodos sobre `ClienteHttp` (`get`, `post`, `put`, `delete`).
-2. **Registro** en `crearDependencias` de `src/dependencias.tsx`, al lado de `alumnos`.
-3. **ViewModel** que extienda `Observable<EstadoVista<T>>` (listado o detalle) o un estado propio (formulario). Use `comoErrorApi` en el `catch`. Para el 409, `error.esConflicto` permite avisar y recargar sin sobrescribir.
-4. **Vista**: `useState(() => new MiViewModel(...))`, `useObservable(vm)` y `EstadoPantalla` para los cuatro estados.
-5. **Ruta** en `App.tsx`, reemplazando los componentes de `PantallasPendientes.tsx`. Las rutas ya existen: `/coach/alumnos/:alumnoId/planes` y `/alumno/alimentacion`.
-6. **Pruebas**: copie el patrón de `AlumnosViewModel.test.ts` (doble del repositorio) y de `ClienteHttp.integracion.test.ts` (MSW con `servidor.use(...)`).
+- Coach: «Mis alumnos» → «Ver planes» → listado, detalle, creación y edición.
+- Alumno: «Mi alimentación» → listado propio y detalle de comidas, cantidades, unidades, horarios e indicaciones.
+- `RepositorioAlimentacion` usa el cliente HTTP común. Los ViewModels de lista, detalle y editor mantienen el estado de presentación.
+- El formulario respeta los límites del dominio: 1–8 comidas, 1–20 porciones por comida, cantidades de 0,01 a 10000 con dos decimales y fecha final no anterior a la inicial.
+- La actualización envía la versión consultada. Un 409 conserva las entradas y permite recargar la versión vigente previa confirmación; no reintenta una escritura automáticamente.
+- Las listas solicitan páginas de 20 planes. Una respuesta antigua no reemplaza el resultado de una petición posterior.
+
+| Tipo | Archivo | Verificación |
+|---|---|---|
+| Presentación (8 casos) | `src/alimentacion/AlimentacionViewModel.test.ts` | Estados, paginación, respuesta tardía, validación de vigencia, creación, versión y prevención de envíos duplicados. |
+| HTTP con MSW (7 casos) | `src/alimentacion/RepositorioAlimentacion.integracion.test.ts` | Cuerpo y Bearer, consulta propia, 401, 403, actualización, 409 y errores de campo. |
 
 ## Wireframes
 
@@ -79,3 +84,4 @@ Referencias de diseño de solo lectura (abrir los SVG en el navegador).
 | Alimentación y contenido | [Web](wireframes-web.svg) | [Móvil](wireframes-movil.svg) | Inicio del alumno, consulta de alimentación, edición del plan, detalle del ejercicio y edición de contenido. |
 
 Navegación, estados y modelo de cliente: [experiencia de usuario](../docs/experiencia-usuario.md) y [arquitectura](../docs/arquitectura.md#modelo-de-cliente-web-adaptable-instalable-pwa).
+
