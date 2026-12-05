@@ -1,0 +1,8 @@
+# Contexto de construcción = raíz del repositorio (ver backend/Dockerfile).
+# Lista blanca: se ignora todo y solo se permite lo que la imagen necesita.
+# Así nunca entran .env, llaves, node_modules, target/ ni el historial de git.
+*
+
+!backend/pom.xml
+!backend/src/main
+!api/*.yaml
