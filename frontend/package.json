@@ -1,7 +1,7 @@
 {
   "name": "gym-cliente-web",
   "private": true,
-  "version": "0.2.0",
+  "version": "1.0.0",
   "type": "module",
   "description": "Cliente web adaptable (PWA) del proyecto Gym · Ingeniería de Software II",
   "scripts": {

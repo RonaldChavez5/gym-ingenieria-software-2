@@ -13,7 +13,7 @@
 
     <groupId>co.edu.unal</groupId>
     <artifactId>gym-api</artifactId>
-    <version>0.2.0</version>
+    <version>1.0.0</version>
     <name>gym-api</name>
     <description>API segura del proyecto Gym · Ingeniería de Software II</description>
 
