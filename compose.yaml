@@ -1,0 +1,56 @@
+# Backend + PostgreSQL. Desde la raíz del repositorio:
+#
+#   cp .env.example .env
+#   docker compose up --build
+#
+# API en http://localhost:8080/api · Swagger UI en http://localhost:8080/swagger-ui.html
+# El cliente web corre aparte (cd frontend && npm run dev) y apunta a http://localhost:8080/api.
+
+name: gym
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-gym}
+      POSTGRES_USER: ${POSTGRES_USER:-gym}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD en .env (cp .env.example .env)}
+    volumes:
+      - datos-db:/var/lib/postgresql/data
+    healthcheck:
+      # $$ evita que Compose interpole: la variable la expande el shell dentro del contenedor.
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+    restart: unless-stopped
+    # Sin "ports": la base de datos solo es accesible desde la red interna de Compose.
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    image: gym-api:local
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/${POSTGRES_DB:-gym}
+      DB_USER: ${POSTGRES_USER:-gym}
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET:?Defina JWT_SECRET en .env (cp .env.example .env)}
+      JWT_DURACION: ${JWT_DURACION:-PT15M}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173}
+      COACH_NOMBRE: ${COACH_NOMBRE:-Coach de demostración}
+      COACH_EMAIL: ${COACH_EMAIL:-}
+      COACH_PASSWORD: ${COACH_PASSWORD:-}
+      DEMO_ALUMNO_NOMBRE: ${DEMO_ALUMNO_NOMBRE:-Alumno de demostración}
+      DEMO_ALUMNO_EMAIL: ${DEMO_ALUMNO_EMAIL:-}
+      DEMO_ALUMNO_PASSWORD: ${DEMO_ALUMNO_PASSWORD:-}
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+
+volumes:
+  datos-db:

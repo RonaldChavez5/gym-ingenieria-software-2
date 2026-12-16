@@ -138,6 +138,20 @@ class ApiSeguridadHttpTest {
         assertEquals("403", json.readTree(respuesta.body()).get("codigo").asText());
     }
 
+    /** El caso sin permiso del video: un alumno abre «Mis alumnos» del coach y el servidor lo rechaza. */
+    @Test
+    void listaDeAlumnos_conTokenDeAlumno_responde403PorRolInsuficiente() throws Exception {
+        // Preparar
+        var tokenAlumno = login(correoAlumno, CLAVE_ALUMNO);
+
+        // Actuar
+        var respuesta = enviar("GET", "/api/alumnos", tokenAlumno, null);
+
+        // Comprobar
+        assertEquals(403, respuesta.statusCode());
+        assertEquals("403", json.readTree(respuesta.body()).get("codigo").asText());
+    }
+
     @Test
     void login_conClaveIncorrecta_responde401ConMensajeGenericoYSinToken() throws Exception {
         // Actuar

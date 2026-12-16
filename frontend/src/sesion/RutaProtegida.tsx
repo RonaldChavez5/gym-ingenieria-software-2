@@ -7,7 +7,14 @@ import type { Rol } from './SesionAlmacen';
 
 /**
  * Sin sesión (nunca inició o el backend respondió 401) lleva al inicio de sesión.
- * Con sesión de otro rol muestra el mensaje de permiso insuficiente, igual que un 403 del backend.
+ *
+ * Con sesión, la pantalla se muestra aunque el rol no sea el esperado: quien decide el permiso es el
+ * servidor. La pantalla pide sus datos, el backend responde 403 y EstadoPantalla muestra «Acceso no
+ * autorizado». Así el caso sin permiso se verifica en el servidor y no solo en el navegador, donde
+ * cualquiera puede saltarse una comprobación. La navegación del Marco solo ofrece las secciones del rol,
+ * de modo que a esta situación se llega escribiendo la dirección a mano.
+ *
+ * `rol` documenta para quién es la ruta y queda en el atributo data-rol-esperado para depurar.
  */
 export function RutaProtegida({ rol, children }: { rol: Rol; children: ReactNode }) {
   const { sesion } = useDependencias();
@@ -19,13 +26,7 @@ export function RutaProtegida({ rol, children }: { rol: Rol; children: ReactNode
   }
   return (
     <Marco usuario={estado.usuario}>
-      {estado.usuario.rol === rol ? (
-        children
-      ) : (
-        <div className="estado estado-prohibido" role="alert">
-          <strong>Acceso no autorizado.</strong> Esta sección es solo para {rol === 'COACH' ? 'coaches' : 'alumnos'}.
-        </div>
-      )}
+      <div data-rol-esperado={rol}>{children}</div>
     </Marco>
   );
 }
