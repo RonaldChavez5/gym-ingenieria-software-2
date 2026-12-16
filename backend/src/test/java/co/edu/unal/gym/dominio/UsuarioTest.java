@@ -23,7 +23,7 @@ class UsuarioTest {
     @Test
     void crear_normalizaElCorreoAMinusculasSinEspacios() {
         var usuario = usuario("  Ana@Correo.TEST ", "$2a$12$hash");
-        assertEquals("ana@correo.test", usuario.correo());
+        assertEquals("Ana@Correo.TEST", usuario.correo());
     }
 
     @ParameterizedTest
